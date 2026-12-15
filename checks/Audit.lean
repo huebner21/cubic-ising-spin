@@ -17,6 +17,15 @@ import StrictIsing
 #check StrictIsing.Cubic.relative_from_analysis
 #check StrictIsing.Cubic.power_from_analysis
 #check StrictIsing.Cubic.power_from_spheres
+#check StrictIsing.Cubic.sphere_free
+#check StrictIsing.Cubic.newton_free
+#check StrictIsing.Cubic.exclude_free
+#check StrictIsing.Cubic.radial_vanish
+#check StrictIsing.Cubic.relative_from_fixed
+#check StrictIsing.Cubic.fixed_angular_free
+#check StrictIsing.Cubic.relative_free
+#check StrictIsing.Cubic.power_free
+#check StrictIsing.Cubic.Kχ_eq_of_phases
 
 #print axioms StrictIsing.Cubic.one_bubble
 #print axioms StrictIsing.Cubic.deficit_upper
@@ -350,3 +359,106 @@ import StrictIsing
 #print axioms StrictIsing.Cubic.relative_from_analysis
 #print axioms StrictIsing.Cubic.power_from_analysis
 #print axioms StrictIsing.Cubic.power_from_spheres
+#print axioms IsingScaling.AbstractKernel.raw_angular
+#print axioms StrictIsing.Cubic.angular_closed
+#print axioms StrictIsing.Cubic.SpatialLimit.equal_radius
+#print axioms StrictIsing.Cubic.SpatialLimit.radial
+#print axioms StrictIsing.Cubic.SpatialLimit.profile_properties
+#print axioms StrictIsing.Cubic.uniform_patch
+#print axioms StrictIsing.Cubic.radial_blowup
+#print axioms StrictIsing.Cubic.Kχ_nonneg
+#print axioms StrictIsing.Cubic.Kχ_eq_of_phases
+#print axioms StrictIsing.Cubic.Quad.Walk.mem_support
+#print axioms StrictIsing.Cubic.Quad.Walk.support_geometry
+#print axioms StrictIsing.Cubic.Quad.Walk.charge_sum
+#print axioms StrictIsing.Cubic.Quad.Walk.charge_telescope
+#print axioms StrictIsing.Cubic.Quad.Walk.charge_kernel
+#print axioms StrictIsing.Cubic.Quad.Walk.charge_variation
+#print axioms StrictIsing.Cubic.Quad.compact_convex_hull
+#print axioms StrictIsing.Cubic.Quad.Mesh.walk_exists
+#print axioms StrictIsing.Cubic.Quad.Mesh.patch
+#print axioms StrictIsing.Cubic.Quad.Mesh.side
+#print axioms StrictIsing.Cubic.Quad.Mesh.band
+#print axioms StrictIsing.Cubic.Quad.Mesh.match_kernel
+#print axioms StrictIsing.Cubic.Quad.Mesh.certificate
+#print axioms StrictIsing.Cubic.sphere_free
+#print axioms StrictIsing.Cubic.newton_free
+#print axioms StrictIsing.Cubic.SpatialLimit.doubled_limit
+#print axioms StrictIsing.Cubic.SpatialLimit.eventually_pos
+#print axioms StrictIsing.Cubic.Quad.D_coord
+#print axioms StrictIsing.Cubic.Quad.D_symm
+#print axioms StrictIsing.Cubic.Quad.D_triangle
+#print axioms StrictIsing.Cubic.Quad.D_grid
+#print axioms StrictIsing.Cubic.Quad.rounding
+#print axioms StrictIsing.Cubic.Quad.D_round
+#print axioms StrictIsing.Cubic.Quad.kernel_round
+#print axioms StrictIsing.Cubic.Quad.rho_square
+#print axioms StrictIsing.Cubic.Quad.dominant
+#print axioms StrictIsing.Cubic.Quad.near_coord
+#print axioms StrictIsing.Cubic.Quad.rho_near
+#print axioms StrictIsing.Cubic.Quad.Walk.child
+#print axioms StrictIsing.Cubic.Quad.Walk.propagate
+#print axioms StrictIsing.Cubic.Quad.Walk.nonneg
+#print axioms StrictIsing.Cubic.Quad.Walk.prob
+#print axioms StrictIsing.Cubic.Quad.Walk.telescope
+#print axioms StrictIsing.Cubic.Quad.Walk.reach
+#print axioms StrictIsing.Cubic.Quad.Walk.stopping
+#print axioms StrictIsing.Cubic.Quad.Walk.harmonic
+#print axioms StrictIsing.Cubic.Quad.Walk.growth
+#print axioms StrictIsing.Cubic.PositiveForm.mix
+#print axioms StrictIsing.Cubic.StrongKernel.mix
+#print axioms StrictIsing.Cubic.convex_strong
+#print axioms StrictIsing.Cubic.positiveForm_closure
+#print axioms StrictIsing.Cubic.strong_of_mem_closure
+#print axioms StrictIsing.Cubic.closed_strong
+#print axioms StrictIsing.Cubic.strong_closure
+#print axioms StrictIsing.Cubic.doubled_forms
+#print axioms StrictIsing.Cubic.pair_perm
+#print axioms StrictIsing.Cubic.pair_signed_perm
+#print axioms StrictIsing.Cubic.doubled_symm
+#print axioms StrictIsing.Cubic.Quad.local_step
+#print axioms StrictIsing.Cubic.Quad.center_le
+#print axioms StrictIsing.Cubic.Quad.center_mem
+#print axioms StrictIsing.Cubic.Quad.quadrature
+#print axioms StrictIsing.Cubic.antitone_of_midpoint
+#print axioms StrictIsing.Cubic.mass_doubled
+#print axioms StrictIsing.Cubic.mass_bounded
+#print axioms StrictIsing.Cubic.mixture_bounds
+#print axioms StrictIsing.Cubic.scale_mass
+#print axioms StrictIsing.Cubic.mixture_strong
+#print axioms StrictIsing.Cubic.angular_of_normalized
+#print axioms StrictIsing.Cubic.Quad.has_face
+#print axioms StrictIsing.Cubic.Quad.Mesh.pos
+#print axioms StrictIsing.Cubic.Quad.Mesh.wide
+#print axioms StrictIsing.Cubic.Quad.Mesh.off
+#print axioms StrictIsing.Cubic.Quad.Mesh.off_dir
+#print axioms StrictIsing.Cubic.Quad.Mesh.in_front
+#print axioms StrictIsing.Cubic.Quad.Mesh.exterior
+#print axioms StrictIsing.Cubic.Quad.Mesh.poles
+#print axioms StrictIsing.Plane.integral_nonneg_of_finite
+#print axioms StrictIsing.Plane.integral_nonneg_of_posDef
+#print axioms StrictIsing.Cubic.polar_mass_add
+#print axioms StrictIsing.Cubic.polar_mass
+#print axioms StrictIsing.Cubic.polar_mass_three
+#print axioms StrictIsing.Cubic.StrongKernel.qiu
+#print axioms StrictIsing.Cubic.mass_susceptibility
+#print axioms StrictIsing.Cubic.qiu_scale
+#print axioms StrictIsing.Cubic.SpatialLimit.radial_monotone
+#print axioms StrictIsing.Cubic.realize_radial
+#print axioms StrictIsing.Cubic.Quad.Mesh.inside
+#print axioms StrictIsing.Cubic.Quad.Mesh.scaled_bound
+#print axioms StrictIsing.Cubic.Quad.Mesh.box_mem
+#print axioms StrictIsing.Cubic.Quad.Mesh.trans_coord
+#print axioms StrictIsing.Cubic.Quad.Mesh.high
+#print axioms StrictIsing.Cubic.Quad.Mesh.upper_separation
+#print axioms StrictIsing.Cubic.Quad.Mesh.away
+#print axioms StrictIsing.Cubic.Quad.trace_kernel
+#print axioms StrictIsing.Cubic.Quad.trace_log
+#print axioms StrictIsing.Cubic.Quad.trace_corrected
+#print axioms StrictIsing.Cubic.SpatialLimit.transverse
+#print axioms StrictIsing.Cubic.exclude_free
+#print axioms StrictIsing.Cubic.radial_vanish
+#print axioms StrictIsing.Cubic.relative_from_fixed
+#print axioms StrictIsing.Cubic.fixed_angular_free
+#print axioms StrictIsing.Cubic.relative_free
+#print axioms StrictIsing.Cubic.power_free

@@ -17,8 +17,8 @@ open scoped Classical Topology
 def transverseAxis (i : Fin 4) : Fin 3 := if i.val < 2 then 0 else 1
 
 structure SphereData (δ T : ℝ) (N : ℕ) (d L R : ℝ) where
-  tree : StoppedTree ℕ δ T (3/16) N
-  grid : ℕ → Site
+  tree : StoppedTree Quad.Pt δ T (3/16) N
+  grid : Quad.Pt → Site
   root : Site
   inside : root ∈ core R
   away : ∀ i ∈ tree.s N, grid i ≠ -third R ∧ grid i ≠ 0 ∧ grid i ≠ third R ∧
@@ -33,7 +33,7 @@ structure SphereData (δ T : ℝ) (N : ℕ) (d L R : ℝ) where
   bounded : ∀ i, ∑ k ∈ (p i).labels, |(p i).coeff k| ≤ L
   apart : ∀ i, ∀ x ∈ (p i).probe.U, ∀ y ∈ (p i).probe.U,
     d ≤ separation x ((p i).mirror y) R ∧ separation x ((p i).mirror y) R ≤ L
-  matchKernel : ∀ i, ∀ y ∈ (p i).probe.U, ∃ g : ℕ → ℝ,
+  matchKernel : ∀ i, ∀ y ∈ (p i).probe.U, ∃ g : Quad.Pt → ℝ,
     (∑ k ∈ (p i).labels, (p i).coeff k * g k) = 0 ∧ ∀ k ∈ (p i).labels,
       |(separation ((p i).site k) ((p i).mirror y) R)⁻¹ - g k| ≤ L/R
   telescope : ∀ f : Site → ℝ, (∑ i, ∑ k ∈ (p i).labels, (p i).coeff k * f ((p i).site k)) =
@@ -50,7 +50,7 @@ def U := core R ∪ (a.tree.s N).image a.grid
 def pos (x : Site) : ℝ := if x = a.root then 1 else 0
 def neg (x : Site) : ℝ := a.tree.terminal a.grid x
 
-theorem grid_mem (k : ℕ) (hk : k ∈ a.tree.s N) : a.grid k ∈ a.U :=
+theorem grid_mem (k : Quad.Pt) (hk : k ∈ a.tree.s N) : a.grid k ∈ a.U :=
   mem_union_right _ (mem_image_of_mem a.grid hk)
 
 theorem signs (x : Site) : 0 ≤ a.pos x ∧ 0 ≤ a.neg x :=

@@ -1,0 +1,9 @@
+# Source and modifications
+
+Zhongpu Qiu, *Lean formalization of Universal rotational invariance of two-point functions in cubic lattice models: Ising, Potts and O(N)*, version 1.0.0, 26 November 2026. [Zenodo](https://doi.org/10.5281/zenodo.24557203) · [pinned code](https://github.com/whyihaveyou/rp-rotation-lean/tree/371626b2359e5b23be0e87f1473fa389364db8a7) · [paper](https://arxiv.org/abs/2611.35889).
+
+The four adapted files [QiuBase](../../StrictIsing/QiuBase.lean), [QiuMid](../../StrictIsing/QiuMid.lean), [QiuTail](../../StrictIsing/QiuTail.lean) and [QiuEnd](../../StrictIsing/QiuEnd.lean) are distributed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). The [licence text](LICENSE) is copied from the upstream revision. The author of the source is not responsible for the changes or the conclusions drawn here.
+
+We selected 73 source sections from the dependency graph of `IsingScaling.AbstractKernel.raw_angular`. The numbered source comments identify their original module paths. We combined the selected modules in dependency order, removed redundant imports and axiom-report commands, isolated local notation with sections, and omitted the subsequent Potts application in `RawLatticeAngularReadout`. Nonconsecutive numbers refer to the larger upstream dependency list. We adapted proof scripts, names, coercions, arithmetic and analysis lemmas to the older Lean and Mathlib 4.29.0 environment. The local project uses the abstract fixed-kernel result corresponding to Theorem B(ii). The full upstream suite of model applications is outside the scope of the port.
+
+[QiuForms](../../StrictIsing/QiuForms.lean) and [QiuScale](../../StrictIsing/QiuScale.lean) are the local adapters for weighted finite forms, repeated sites, the embedded grid, rotations and susceptibility. The moving-kernel argument is in [Baire](../../StrictIsing/Baire.lean) and [Angular](../../StrictIsing/Angular.lean).

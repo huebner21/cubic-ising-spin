@@ -2,7 +2,7 @@
 
 **15 December 2026 · historical second verification package**
 
-> **Update for the third package.** [The current status](LATTICE.md) supersedes the first four rows below. Comparison, currents and the gradient are proved. The endpoint case is handled separately without proving positivity of the critical coupling. The Fourier and Newton rows remain open in Lean. See [the spherical alternative](SPHERES.md) for a new sufficient condition for the latter.
+> **Historical route.** The [fourth package](PROOF.md) proves the Newton input directly and replaces the Fourier input by a fixed-kernel result and a transverse integral. Statements about what was open below describe the second package.
 
 The [root file](StrictIsing.lean) gives two new implications, `relative_from_estimates` and `power_from_estimates`. Their conclusions concern the free zero-field nearest-neighbour Ising state on $\mathbb Z^3$ with each edge counted once, $J=1$ and $\beta=K$. The threshold $K_\chi$ is the supremum of nonnegative $K$ with finite susceptibility. All coordinates used for the Fourier norm below are Euclidean. Lattice boxes use the maximum norm.
 

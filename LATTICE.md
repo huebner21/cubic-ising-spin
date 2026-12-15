@@ -1,6 +1,6 @@
 # Free-state current and gradient inequalities
 
-**15 December 2026 · third verification package**
+**15 December 2026 · lattice proofs, updated for the fourth verification package**
 
 [Root statements](StrictIsing.lean) · [Lean audit](checks/axioms.log) · [Geometric construction](SPHERES.md) · [Literature](PRIOR_ART.md)
 
@@ -83,8 +83,6 @@ when $n\ge2r$ and the correlations at distances at least $r$ in one coordinate a
 
 [Gradient](StrictIsing/Gradient.lean) also gives the normalized mesh estimate directly. At a nonzero continuum point choose $x_i\ne0$ and $d=|x_i|/20$. In the corresponding local box the eventual one-step bound is $84/(d^2R_n)$ for $G_{K_n}/h_n$. This is enough for the compactness argument. Only the first difference has been proved here.
 
-## What remains
+## Link to the strict estimate
 
-The most direct root theorem is `power_from_analysis (fourier : FourierInput) (newton : NewtonInput)`. See [the detailed Fourier obligations](FRONTIER.md) and [the new finite sufficient condition for the Newton input](SPHERES.md). The latter gives the alternative `power_from_spheres`. Neither pair of premises has been discharged in Lean.
-
-The real number $K_\chi$ is defined by a real supremum in [Decay](StrictIsing/Decay.lean). [Endpoint](StrictIsing/Endpoint.lean) handles $K_\chi\le0$ by the independent state or an empty range of couplings. This removes a logical premise from the implication. It does **not** prove the set defining that supremum is bounded above or that $0<K_\chi=K_c$. Those issues matter for applying the implication to a physical critical point. No numerical enclosure or arithmetic claim about $K_c$ is obtained here.
+The [root module](StrictIsing.lean) uses these lattice theorems to obtain `relative_free` and `power_free`. See the [complete proof guide](PROOF.md) for the spherical construction, radiality and blow-up argument. [Bridge](StrictIsing/Bridge.lean) separates identification with the physical critical point from the results about the real susceptibility supremum.

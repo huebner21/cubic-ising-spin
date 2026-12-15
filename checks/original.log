@@ -54,3 +54,31 @@ Audit log SHA-256 1e8738d181669f4a9a1fc8d03ffa5235252ee1646e44245856201505bf98fd
 Six Python controls reproduced their exact logs, including 983040 coefficient
 comparisons for the square graph in checks/words.py.
 The local runs used direct Lean invocations. No fresh network install tested.
+
+Fourth verification package, 15 December 2026
+Lean 4.29.0, same pinned upstream projects and paths as above.
+The strict conclusions are StrictIsing.Cubic.relative_free and power_free.
+The endpoint is the real susceptibility supremum Kχ. The phase estimates
+in Kχ_eq_of_phases are separate inputs for the physical identification.
+Added 34 local modules to the previous 58, including four adapted files
+for Qiu 371626b2359e5b23be0e87f1473fa389364db8a7.
+See third_party/Qiu/README.md for scope and licence.
+Reused prior unchanged modules for the module build. Compiled new and
+changed modules with their original declared imports. QiuBase was first
+compiled without -DwarningAsError=true, with zero diagnostics, then built
+again with that flag in the second path. Both QiuEnd builds emitted an
+informational ring_nf suggestion inside a proof. Neither emitted any
+warning or error. Built StrictIsing.lean and checks/Audit.lean with
+-DwarningAsError=true. Exit code zero for both.
+Second path reused the separately checked Huang module and rebuilt the
+four Qiu modules separately with -DwarningAsError=true. The remaining 87
+local modules, root and audit were combined with checks/subset.py and
+compiled using lean -j5 -DwarningAsError=true. Exit code zero.
+Trailing empty lines only were removed from three local source files
+during final packaging. The recorded proof statements are unaffected.
+Both logs matched byte for byte, 26 signatures and 435 axiom reports.
+Each report lists [propext, Classical.choice, Quot.sound].
+Audit log SHA-256 16b0809803fc71840a71ba85e276706821cf874eba09a597af59a285f95f0d4d
+python3 -B checks/verify.py passed the manuscript integrity checks,
+six exact finite controls and audit log validation. A clean dependency
+installation on a second machine and peer review remain outstanding.

@@ -1,3 +1,4 @@
+import StrictIsing.QuadDef
 import StrictIsing.Potential
 
 /-! Rounding finite signed quadratures, allowing collisions of lattice sites.
@@ -9,9 +10,9 @@ open Finset Filter
 open scoped Classical Topology
 
 structure Packet where
-  labels : Finset ℕ
-  site : ℕ → Site
-  coeff : ℕ → ℝ
+  labels : Finset Quad.Pt
+  site : Quad.Pt → Site
+  coeff : Quad.Pt → ℝ
   mirror : Site → Site
 
 namespace Packet
@@ -19,7 +20,7 @@ namespace Packet
 def probe (p : Packet) : Probe :=
   ⟨p.labels.image p.site, fun x => ∑ i ∈ p.labels with p.site i = x, p.coeff i, p.mirror⟩
 
-private theorem regroup (p : Packet) (w : ℕ → ℝ) :
+private theorem regroup (p : Packet) (w : Quad.Pt → ℝ) :
     (∑ x ∈ p.probe.U, ∑ i ∈ p.labels with p.site i = x, w i) = ∑ i ∈ p.labels, w i :=
   sum_fiberwise_of_maps_to (fun _ hi => mem_image_of_mem p.site hi) w
 
@@ -37,7 +38,7 @@ theorem variation (p : Packet) :
   refine le_trans ?_ (p.regroup (fun i => |p.coeff i|)).le
   exact sum_le_sum fun _ _ => abs_sum_le_sum_abs _ _
 
-theorem rounded_potential (p : Packet) {r δ : ℝ} (y : Site) (g : ℕ → ℝ)
+theorem rounded_potential (p : Packet) {r δ : ℝ} (y : Site) (g : Quad.Pt → ℝ)
     (cancel : ∑ i ∈ p.labels, p.coeff i * g i = 0)
     (err : ∀ i ∈ p.labels, |(separation (p.site i) y r)⁻¹ - g i| ≤ δ) :
     |p.probe.potential r y| ≤ (∑ i ∈ p.labels, |p.coeff i|) * δ := by
@@ -59,7 +60,7 @@ theorem sampled {p : ℕ → Packet} {R δ : ℕ → ℝ} {C l L : ℝ} {b c d :
     (hd : ∀ᶠ n in atTop, ∀ x ∈ (p n).probe.U, ∀ y ∈ (p n).probe.U,
       l ≤ separation x ((p n).mirror y) (R n) ∧ separation x ((p n).mirror y) (R n) ≤ L)
     (hδ : Tendsto δ atTop (𝓝 0)) (hn : ∀ n, 0 ≤ δ n)
-    (hg : ∀ᶠ n in atTop, ∀ y ∈ (p n).probe.U, ∃ g : ℕ → ℝ,
+    (hg : ∀ᶠ n in atTop, ∀ y ∈ (p n).probe.U, ∃ g : Quad.Pt → ℝ,
       (∑ i ∈ (p n).labels, (p n).coeff i * g i) = 0 ∧ ∀ i ∈ (p n).labels,
         |(separation ((p n).site i) ((p n).mirror y) (R n))⁻¹ - g i| ≤ δ n)
     (hs : SixApart R (fun n => (p n).probe.six (b n) (c n) (d n))) :

@@ -2,7 +2,7 @@
 
 **15 December 2026 · Initial internal research audit**
 
-The [second verification package](FRONTIER.md) supersedes this document on current Lean coverage. This page describes the original five-input reduction and its supporting calculations.
+See [the fourth verification package](PROOF.md) for current Lean coverage. The open items below are historical. This page describes the original five-input reduction and its supporting calculations.
 
 ## Verdict
 

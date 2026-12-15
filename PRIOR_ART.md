@@ -1,6 +1,6 @@
 # Priority review for the proposed relative bubble estimate
 
-**Search cut-off 15 December 2026.** This is a targeted literature comparison. It cannot certify priority. The manuscript and the formalisation are research drafts. The results used from recent preprints require independent scrutiny.
+**Search cut-off 15 December 2026.** This is a targeted literature comparison. It cannot certify priority. The final section covers the proof in version four and the same-day preprint. Earlier assessments below describe the corresponding historical versions. The results used from recent preprints require independent scrutiny.
 
 ## Claim tested
 
@@ -24,7 +24,7 @@ This is stronger than a one-scale upper bound. Even a strict bound at $r=1$ leav
 
 The free-covariance obstruction also has a long history. The [massless Jost–Schroer theorem of Pohlmeyer](https://doi.org/10.1007/BF01661574) is a conceptual predecessor. The citation was checked through secondary bibliographic sources. [Rosten's fixed-point argument](https://arxiv.org/abs/1005.4680) explicitly assumes properties of a renormalisation group flow. Neither theorem is invoked in the proof. A lattice subsequence with a prescribed covariance has not thereby been shown to furnish the full relativistic field theory or fixed point required by those arguments.
 
-## Assessment
+## Initial assessment of the earlier argument
 
 The candidate contribution is the combination of relative-bubble record scales, a maximum over the dilation family, line rigidity, and a contradiction using collinear fixed marks at the maximizing scales. [The direct test](VALIDATION.md) avoids an extra four-point compactness argument. Its individual tools, including logarithmic cutoffs and harmonicity of the Newton kernel, are classical.
 
@@ -45,3 +45,17 @@ Additional searches covered six-point Ising bounds, reflection through sites, cr
 [Aizenman and Duminil-Copin, §§5.1 and 5.5, Proposition 5.9](https://arxiv.org/pdf/1912.07973#page=31) treat the spatial comparisons and a two-point gradient estimate. Their longitudinal argument studies a sum of two source contributions, uses a spectral representation and exploits monotonicity of the summands. The present formal proof uses site-reflection convexity on even layers and an elementary secant estimate. Its right side uses a value on a smaller box. The two inequalities have different normalizations. In view of this work, the Messager–Miracle-Solé comparisons and Qiu's subsequent derivative estimates, no priority for a gradient method is claimed.
 
 The [spherical alternative](SPHERES.md) uses the mean-value property in the spirit of [Muller, *Some Continuous Monte Carlo Methods for the Dirichlet Problem* (1956)](https://doi.org/10.1214/aoms/1177728169). For the proof only a finite convex representation of each list of moments is required. We did not identify a published four-patch use of that construction for this specific obstruction. Neither the priority of this application nor the proposed strict exponent is certified by this review.
+
+## Fourth package and same-day prior art
+
+The current proof uses the abstract fixed-kernel Theorem B(ii) of [Qiu](https://arxiv.org/pdf/2611.35889#page=5), with a [local port of the Lean proof](third_party/Qiu/README.md). The transfer to moving couplings uses Baire category on a closure of convex mixtures, a summable center, and the normalization from the record scales. The resulting radial profile is studied at zero transverse frequency. This avoids the earlier proposal to construct a full spectral representation of the varying family. The finite spherical step uses a maximum principle for a finite collection of harmonic functions, a separation argument and exact recursions. The aim is a strict two-radius estimate.
+
+**A close comparison appeared on 15 December 2026.** [Chang, Liu, Ma and Xu, *From the 3D Lattice Ising Model to the Ising CFT. I*, v1](https://hexagonmath.org/2612.02172v1) state in [Theorems 2.11 and 2.12](https://hexagonmath.org/pdf/2612.02172v1#page=8) that at criticality $B_R\asymp X_R^2/R^3$ and the negative fourth cumulant is comparable with the minimum Wick product for all configurations. We checked these statements and the setup in §3.5. We have not verified their full proof. The all-configuration lower bound is stronger than the lower bound required here **at criticality**. Our selected couplings may vary below criticality, where we use the one-bubble argument on the very sequence supplied by selection. Their equal-scale comparison is compatible with growth $X_R\asymp R^2,\ B_R\asymp R$ at the level of powers. The strict relative upper bound rules out this behavior.
+
+**Consequence if their Theorem 2.11 holds.** At criticality alone, let $C_0$ satisfy $B_R\le C_0 X_R^2/R^3$. By Cauchy–Schwarz, $X_R^2\le27R^3 B_R$. Theorem 1 of [PROOF](PROOF.md) would therefore give
+$$
+ X_R/X_r\le(27 C C_0)^{1/2}(R/r)^{2-\delta/2}.
+$$
+There is also a strict lower power on the ratio. Choose an integer $M\ge2$ with $\sqrt{27C_0}/M^{3/2}\le1/2$. For $R\ge Mr$ we get $X_r\le X_R/2$ by $B_r\le B_R$. Cauchy–Schwarz on the annulus gives $B_R-B_r\ge X_R^2/(108 R^3)\ge B_R/(108C_0)$. Increasing $C_0$ to at least one, iteration yields $B_R/B_r\ge c(R/r)^\alpha$ with $\alpha=-\log(1-1/(108C_0))/\log M>0$. Hence $X_R/X_r\ge c'(R/r)^{(3+\alpha)/2}$. These are paper deductions involving the new preprint, separate from the unconditional Lean proof. They illustrate the complementary directions of the estimates.
+
+For the physical identification of the real endpoint, [Duminil-Copin and Tassion, Theorem 2.1](https://arxiv.org/pdf/1502.03050#page=9) gives subcritical summability. [Raoufi, Theorem 1](https://arxiv.org/pdf/1710.07608#page=3) and positive association supply the supercritical free-state lower bound. [Bridge](StrictIsing/Bridge.lean) contains the deduction from those two phase properties. We have found no earlier proof of the specific uniform strict two-scale upper estimate in the sources checked. This search does not establish priority, and upstream results or concurrent work may overlap.

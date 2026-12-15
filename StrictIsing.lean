@@ -1,3 +1,9 @@
+import StrictIsing.QiuForms
+import StrictIsing.QiuScale
+import StrictIsing.Bridge
+import StrictIsing.Construct
+import StrictIsing.Radial
+import StrictIsing.Normalize
 import StrictIsing.Spheres
 import StrictIsing.TwoVisit
 import StrictIsing.Assemble
@@ -9,7 +15,7 @@ import StrictIsing.Geometry
 import StrictIsing.Lebowitz
 import IsingModel.TranslationInvariance.InfiniteCorrelation
 
-/-! Free-state inequalities and the remaining continuum reduction. See LATTICE.md. -/
+/-! Free-state inequalities and strict decay. See PROOF.md. -/
 noncomputable section
 namespace StrictIsing.Cubic
 open IsingModel IsingModel.Ambient
@@ -172,7 +178,7 @@ theorem exclude_of_newton (newton : NewtonInput)
     ¬ Coulomb K R h A :=
   exclude window_free (reflection_of_newton currents_free window_free newton) sign_free ha hs
 
-/-- The outstanding inputs concern the continuum analysis. -/
+/-- Earlier sufficient conditions, retained for comparison. -/
 theorem relative_from_analysis (fourier : FourierInput) (newton : NewtonInput) :
     RelativeBubbleBound bubble Kχ := by
   by_contra bad
@@ -185,5 +191,44 @@ theorem power_from_analysis (fourier : FourierInput) (newton : NewtonInput) : St
 
 theorem power_from_spheres (fourier : FourierInput) (spheres : SphereInput) : StrictPower :=
   power_from_analysis fourier (newton_of_spheres spheres)
+
+theorem exclude_free {K R h : ℕ → ℝ} {A : ℝ} (ha : 0 < A)
+    (hs : BubbleScales bubble Kχ K R h) : ¬ Coulomb K R h A :=
+  exclude_of_newton newton_free ha hs
+
+theorem radial_vanish {f : ContinuousMap Punctured ℝ}
+    (hf : f ∈ spatialFamily) (hr : Radial f) : f = 0 := by
+  by_contra hn
+  obtain ⟨K,R,h,A,ha,hs,hc⟩ :=
+    realize_radial spatial_compact_free stationary_nonneg hf hn hr
+  exact exclude_free ha hs hc
+
+theorem relative_from_fixed (fixed : FixedAngular) : RelativeBubbleBound bubble Kχ := by
+  by_contra bad
+  obtain ⟨f,hf,hn,_⟩ := spatial_obstruction bad
+  obtain ⟨K,R,h,hs⟩ := hf
+  have hx : ∃ x, 0 < f x := by
+    by_contra! hbad
+    exact hn (ContinuousMap.ext fun x => le_antisymm (hbad x) (hs.envelope x).1)
+  exact hn (radial_vanish (f := f) ⟨K,R,h,hs⟩ (hs.radial fixed hx))
+
+theorem fixed_angular_free : FixedAngular := by
+  intro g hg x y hxy R hr ε he
+  have H := mixture_strong stationary_nonneg g hg
+  obtain ⟨hb,hc,hpd,ha,hd,bond⟩ := H.qiu
+  obtain ⟨O,u,hu,hN,hx,hy⟩ := qiu_scale x y hxy R hr
+  have ht := IsingScaling.AbstractKernel.raw_angular hb H.nonneg
+    (show 0 < g 0 by rw [H.origin]; norm_num) hc hpd ha hd bond
+    hN O hu hx hy
+  simp only [IsingScaling.Packet.normalization,mass_susceptibility] at ht
+  exact angular_of_normalized H hr ht he
+
+/-- Strict relative bubble growth for the infinite-volume free state. -/
+theorem relative_free : RelativeBubbleBound bubble Kχ :=
+  relative_from_fixed fixed_angular_free
+
+/-- Uniform two-point decay with a strict power improvement up to Kχ. -/
+theorem power_free : StrictPower :=
+  power_of_relative (fun k hk _ => comparison_free k hk) relative_free
 
 end StrictIsing.Cubic

@@ -20,7 +20,7 @@ for script in [root / "checks/diagram.py", root / "checks/reflection.py",
     print(f"{script.name} reproduced the exact log")
 names = re.findall(r"^#print axioms (\S+)", (root / "checks/Audit.lean").read_text(), re.M)
 log = (root / "checks/axioms.log").read_text()
-if len(names) != 332 or len(set(names)) != len(names):
+if len(names) != 435 or len(set(names)) != len(names):
     raise SystemExit("Unexpected audit declaration count")
 for name in names:
     if f"'{name}' depends on axioms: [propext, Classical.choice, Quot.sound]\n" not in log:

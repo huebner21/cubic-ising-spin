@@ -21,7 +21,9 @@ print(os.pathsep.join(str((Path(sys.argv[1]) / path).resolve())
 PY
 )"
 python3 checks/subset.py
-lean -j2 -DwarningAsError=true -o "$out/StrictIsing/Huang.olean" StrictIsing/Huang.lean
+for part in Huang QiuBase QiuMid QiuTail QiuEnd; do
+  lean -j4 -DwarningAsError=true -o "$out/StrictIsing/$part.olean" "StrictIsing/$part.lean"
+done
 lean -j2 -DwarningAsError=true "$out/Combined.lean" > "$out/replay.log" || {
   cat "$out/replay.log"
   exit 1
