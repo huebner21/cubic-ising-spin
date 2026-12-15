@@ -10,7 +10,8 @@ parts = [
     "import IsingModel." + name
     for name in [
         "Lattice", "AmbientLattice.Defs.Correlation", "InfiniteVolume.MonotoneBeta",
-        "BetaDerivative", "FieldDerivative", "Inequalities.MonotonicityExtremal"
+        "BetaDerivative", "FieldDerivative", "Inequalities.MonotonicityExtremal",
+        "PartitionFunctionIso", "Inequalities.Lebowitz.Cor435"
     ]
 ]
 for module in ("Exhaustion", "Monotonicity/AmbientSubgraph", "Monotonicity/ExtensionGraph",
@@ -41,7 +42,9 @@ for module in ("AmbientLattice/CorrelationInfinite/ExhaustionIndependence",
 
 # Assemble a second proof check in one Lean process for low-memory systems.
 modules = ["Current", "Selection", "Spectral", "Test", "Model", "CubicCurrent",
-           "Decay", "Power", "SameScale", "Reduction", "Geometry", "Lebowitz"]
+           "Decay", "Power", "SameScale", "Reduction", "Geometry", "Lebowitz",
+           "Probe", "Six", "Reflect", "Quadrature", "Linear", "Anchors", "PhysicalTest",
+           "Newton", "Spatial", "Compact", "Shells", "Positive", "Amplitude", "Duality", "Continuum"]
 files = [out / "Subset.lean", out / "ShiftSubset.lean"]
 files.extend(Path("StrictIsing") / (name + ".lean") for name in modules)
 files.extend([Path("StrictIsing.lean"), Path("checks/Audit.lean")])
@@ -53,7 +56,7 @@ for f in files:
             if line not in imports:
                 imports.append(line)
     body.extend(["section", *[s for s in lines if not s.startswith("import ")]])
-    if f.stem not in ("Current", "Selection", "Spectral") and "noncomputable section" in lines:
+    if f.stem not in ("Current", "Selection", "Spectral", "Compact", "Shells", "Positive") and "noncomputable section" in lines:
         body.append("end")
     body.append("end")
 (out / "Combined.lean").write_text("\n".join(imports + body) + "\n")

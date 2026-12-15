@@ -12,14 +12,14 @@ for line in (manuscript / "SHA256SUMS").read_text().splitlines():
     if hashlib.sha256((manuscript / name).read_bytes()).hexdigest() != digest:
         raise SystemExit(f"Manuscript file changed: {name}")
 print("Manuscript checksums match")
-for script in [root / "checks/diagram.py", *sorted(manuscript.glob("*_check.py"))]:
+for script in [root / "checks/diagram.py", root / "checks/reflection.py", *sorted(manuscript.glob("*_check.py"))]:
     output = subprocess.check_output([sys.executable, "-B", script.name], cwd=script.parent)
     if output != script.with_suffix(".log").read_bytes():
         raise SystemExit(f"Output changed: {script.name}")
     print(f"{script.name} reproduced the exact log")
 names = re.findall(r"^#print axioms (\S+)", (root / "checks/Audit.lean").read_text(), re.M)
 log = (root / "checks/axioms.log").read_text()
-if len(names) != 82 or len(set(names)) != len(names):
+if len(names) != 174 or len(set(names)) != len(names):
     raise SystemExit("Unexpected audit declaration count")
 for name in names:
     if f"'{name}' depends on axioms: [propext, Classical.choice, Quot.sound]\n" not in log:

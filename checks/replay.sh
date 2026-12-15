@@ -11,7 +11,8 @@ lean --version | grep 'version 4.29.0'
 if [ -z "${UPSTREAM_LEAN_PATH:-}" ]; then
   (cd "$code" && lake build IsingModel.Lattice IsingModel.AmbientLattice.Defs.Correlation \
     IsingModel.InfiniteVolume.MonotoneBeta IsingModel.BetaDerivative IsingModel.FieldDerivative \
-    IsingModel.Inequalities.MonotonicityExtremal)
+    IsingModel.Inequalities.MonotonicityExtremal IsingModel.PartitionFunctionIso \
+    IsingModel.Inequalities.Lebowitz.Cor435)
   UPSTREAM_LEAN_PATH="$(cd "$code" && lake env printenv LEAN_PATH)"
 fi
 export LEAN_PATH="$out:$(python3 - "$code" "$UPSTREAM_LEAN_PATH" <<'PY'

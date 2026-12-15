@@ -1,10 +1,12 @@
 # Validation of the proposed strict bound
 
-**15 December 2026 · Internal research audit**
+**15 December 2026 · Initial internal research audit**
+
+The [second verification package](FRONTIER.md) supersedes this document on current Lean coverage. This page describes the original five-input reduction and its supporting calculations.
 
 ## Verdict
 
-I found no counterexample or fatal mathematical error in the proposed argument after checking the steps below. There is a gap between that assessment and an unconditional Lean proof. The main result available in Lean is a reduction to five inputs. The continuum construction and the reflection test require the most scrutiny. The draft has no independent external validation. See [the priority review](PRIOR_ART.md) before citing a possible contribution.
+I found no counterexample or fatal mathematical error in the proposed argument after checking the steps below. There is a gap between that assessment and an unconditional Lean proof. The first Lean package gives a reduction to five inputs. The continuum construction and the reflection test require the most scrutiny. The draft has no independent external validation. See [the priority review](PRIOR_ART.md) before citing a possible contribution.
 
 The model is exactly the zero-field nearest-neighbour Ising ferromagnet on $\mathbb Z^3$. A finite free cube has weight
 $$
@@ -24,7 +26,7 @@ Read the [theorem types and axiom lists](checks/axioms.log) and [top-level deduc
 6. The uniform lower bound on $J/h^2$ follows on an explicit core from the same two-point convergence, scale envelope and current input. A four-patch test contradicts this lower bound given the reflection estimates. [Geometry](StrictIsing/Geometry.lean), [SameScale](StrictIsing/SameScale.lean), [Test](StrictIsing/Test.lean) and [Reduction](StrictIsing/Reduction.lean)
 7. Given the relative estimate and the spatial comparison, the same positive exponent saving holds for the spin and the truncated susceptibility. In the formal theorem $r^{1+\eta}G_K(x)\le D$ whenever $\|x\|_\infty\ge r\ge1$ and $X_r\le D r^{2-\eta}$, where $\eta=\delta/2$ is a bound parameter. [Power](StrictIsing/Power.lean)
 
-## Five inputs still required by the top theorem
+## Five inputs of the original reduction
 
 | Input | Exact obligation and present status |
 |---|---|
@@ -32,7 +34,7 @@ Read the [theorem types and axiom lists](checks/axioms.log) and [top-level deduc
 | [`Comparison`](StrictIsing/Decay.lean) | For all relevant $K$, $r\ge1$, $\|x\|_\infty\ge r$ and $\|y\|_\infty\le\lfloor r/3\rfloor$, prove $G_K(x)\le G_K(y)$. This follows on paper from the axial comparisons since $\|y\|_1\le r$. The relative theorem needs $K<K_\chi$, and the power theorem includes equality. |
 | [`CurrentInput`](StrictIsing/Geometry.lean) | For each $k>0$, distinct $a,b,c,d$ and disjoint finite $U$, all sufficiently large finite boxes must admit [`Data`](StrictIsing/Current.lean) for their actual two- and four-point functions. This includes the fixed-total sign inequality, parity and visits, normalized counting identities, two-group factorization and two-visit majorant. A proof for an arbitrary array satisfying these conditions is insufficient to construct the array. |
 | [`CompactnessInput`](StrictIsing/Reduction.lean) | For every selected sequence satisfying `BubbleSequence`, construct a nonempty `Atlas`. In particular construct its compact parameter space and Fourier transforms, prove continuity on the frequency sphere, nontriviality, dilation and both sets of Stieltjes restrictions. Show that any positive Coulomb member has a realizing lattice sequence satisfying `BubbleScales` and `Coulomb`. This last assertion includes the Fourier inversion step. |
-| [`ReflectionInput`](StrictIsing/Reduction.lean) | For **every** $A>0$ and sequence $K_n,R_n,h_n$ with the bubble envelope and local uniform Coulomb profile $A/|x|$, and for each $c>0$, construct [`TestData`](StrictIsing/Test.lean) for the normalized deficit on the prescribed core. It requires the four reflected patches, their estimates and the mesh and cutoff bounds below. Lean proves what follows from these data. It does not construct the smooth functions or derive their reflection inequalities. |
+| [`ReflectionInput`](StrictIsing/Reduction.lean) | For **every** $A>0$ and sequence $K_n,R_n,h_n$ with the bubble envelope and local uniform Coulomb profile $A/|x|$, and for each $c>0$, construct [`TestData`](StrictIsing/Test.lean) for the normalized deficit on the prescribed core. It requires the four reflected patches, their estimates and the mesh and cutoff bounds below. The first package checks the consequence of these data. The second proves the reflection inequalities and reduces the test construction to geometry. |
 
 The last two interfaces package substantial analysis. In particular, existence of suitable test data is a strong condition. Reading it as an established property of the physical model would assume away the hardest part of the task.
 
@@ -70,7 +72,7 @@ The factor of eight includes the two pairings and both two-visit factors. The sc
 
 ### Direct test without extracting a four-point limit
 
-Here is a second derivation of the contradiction in [Spin §4](manuscript/Spin.md). It clarifies the content required of `ReflectionInput`. This derivation is on paper. Lean proves the final finite-sum argument from the specified estimates.
+Here is a second derivation of the contradiction in [Spin §4](manuscript/Spin.md). It clarifies the content required of `ReflectionInput`. The first package proves the final finite-sum argument from the specified estimates. For the new weighted variant see the [second package](FRONTIER.md).
 
 For a real compact smooth test $\phi$ write
 $$

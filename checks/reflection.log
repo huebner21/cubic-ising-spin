@@ -1,0 +1,5 @@
+d=(2, 2, 2)  Z=12266504192  quadruples=2496  max squared ratio=25325233/25403236
+d=(3, 3, 3)  Z=17190944243712  quadruples=2496  max squared ratio=4509973/4555541
+d=(3, 4, 5)  Z=1836074324787200  quadruples=2496  max squared ratio=37564641/39529042
+d=(11, 7, 3)  Z=76194001625024561152  quadruples=2496  max squared ratio=298345271244307225/299617426837040921
+9984 triple and 29952 repeated-mark comparisons passed

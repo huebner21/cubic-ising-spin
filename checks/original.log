@@ -16,3 +16,20 @@ Checking Geometry with the original import graph
 Checking Lebowitz with the original import graph
 All original imports and the 82 axiom reports match.
 Audit log SHA-256 f7cf4aa8bf6353606de01c7530a2e31c2f0c2b99c5bdc2e445ca9c4fa4d795c9
+
+Extended verification on 15 December 2026
+Lean 4.29.0, same pinned upstream revision, warnings treated as errors
+Reused the 12 original support modules from the previous original-import build.
+Compiled 15 additional modules against the original imports
+  Probe Six Reflect Quadrature Linear Anchors PhysicalTest Newton
+  Spatial Compact Shells Positive Amplitude Duality Continuum
+Recompiled StrictIsing.lean and ran checks/Audit.lean.
+Four conditional theorem signatures and 174 axiom lists.
+Axiom lists all equal [propext, Classical.choice, Quot.sound].
+Audit log SHA-256 48371dbc485ae8eb0c4cd2cd2260a44add1e321c5fc05e53341896cd019e3529
+Combined replay (checks/replay.sh, prebuilt upstream path)
+The combined proof and axiom checks agree with the module build.
+Two trailing blank lines in Lean sources were removed after compilation.
+The regenerated combined source agrees ignoring blank lines (diff -B).
+Five Python checks reproduced their exact logs, including reflection.py.
+No fresh network installation was attempted.
