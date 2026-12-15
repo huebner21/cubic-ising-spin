@@ -43,6 +43,8 @@ lake build StrictIsing
 lake env lean -DwarningAsError=true checks/Audit.lean
 ```
 
-The reported verification covers a module-by-module run against the selected upstream declarations and a second combined replay. A clean full dependency build is outside that claim. All 82 audited declarations reported only `propext`, `Classical.choice` and `Quot.sound`. An axiom audit describes proof dependencies. The assumptions of a conditional theorem remain visible in its type.
+The [build record](checks/original.log) covers three local checks. The first compiled modules against selected upstream declarations. The second combined the selected sources in a single process. Finally, Lake built the original upstream dependencies and Lean recompiled all model-dependent files and the root module against their original imports. The four Mathlib-only modules were reused in that run. Both theorem signatures and every axiom list matched byte for byte. The original-import run used the locally pinned checkout and direct Lean invocations. A fresh network installation was not tested.
+
+All 82 audited declarations reported only `propext`, `Classical.choice` and `Quot.sound`. An axiom audit describes proof dependencies. The assumptions of a conditional theorem remain visible in its type.
 
 The manuscript and formalisation were developed with AI assistance. This package is intended for independent review.

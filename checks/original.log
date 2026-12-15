@@ -1,0 +1,18 @@
+Local verification on 15 December 2026
+Lean (version 4.29.0, arm64-apple-darwin24.6.0, commit 98dc76e3c0a9b856c9b98726b713fb04fab16740, Release)
+phasetr/ising-model bb1a2dd19c8b70f33201daf130729ddb4790b66f
+✔ [2874/2874] Built IsingModel.Concrete.CubicExhaustion (36s)
+Build completed successfully (2874 jobs).
+✔ [2874/2874] Built IsingModel.TranslationInvariance.InfiniteCorrelation (23s)
+Build completed successfully (2874 jobs).
+Reused Mathlib-only modules Current, Selection, Spectral, Test.
+Checking Model with the original import graph
+Checking CubicCurrent with the original import graph
+Checking Decay with the original import graph
+Checking Power with the original import graph
+Checking SameScale with the original import graph
+Checking Reduction with the original import graph
+Checking Geometry with the original import graph
+Checking Lebowitz with the original import graph
+All original imports and the 82 axiom reports match.
+Audit log SHA-256 f7cf4aa8bf6353606de01c7530a2e31c2f0c2b99c5bdc2e445ca9c4fa4d795c9
