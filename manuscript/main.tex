@@ -1,0 +1,742 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=29mm,top=27mm,bottom=28mm,headheight=15pt,headsep=13pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.90]{inconsolata}
+\usepackage{microtype,booktabs,xcolor,fancyhdr}
+\usepackage{xurl}
+\definecolor{ink}{RGB}{23,52,80}
+\definecolor{accent}{RGB}{14,90,103}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,
+ pdfauthor={K. Hübner},pdftitle={Strict relative bubble growth and spin decay in the three-dimensional Ising model},
+ pdfsubject={Mathematical physics and probability},pdfdisplaydoctitle=true]{hyperref}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}K. H\"ubner}
+\fancyhead[R]{\small\color{ink}Strict relative bubble growth in the cubic Ising model}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\mx}[1]{\lVert #1\rVert_\infty}
+\newcommand{\Kc}{K_{\mathrm c}}
+\newcommand{\Ks}{K_{\chi}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1pt}
+\allowdisplaybreaks[1]
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\title{Strict relative bubble growth and spin decay in the three-dimensional Ising model}
+\author{K. Hübner\\[3pt]
+  \small \href{mailto:k.a.huebner@web.de}{k.a.huebner@web.de}
+  \quad\textbar\quad
+  \href{https://orcid.org/0009-0001-6425-9527}{ORCID 0009-0001-6425-9527}}
+\date{\small 15 December 2026}
+\begin{document}
+{\color{ink}\maketitle}
+\begin{abstract}
+For the nearest-neighbour ferromagnetic Ising model on the simple cubic lattice at zero field, let $G_K$ be the free two-point function and let $B_R(K)$ be the sum of its square over the cube of radius $R$. We prove that $B_R(K)/B_r(K)\le C(R/r)^{1-\delta}$ for some $\delta>0$, uniformly for $1\le r\le R$ and $0\le K\le K_c$. In particular, $G_K(x)=O(|x|^{-1-\delta/2})$ uniformly in this interval. A record-scale argument turns failure of the relative estimate into a nonzero limiting profile. A Baire category argument transfers fixed-kernel rotational invariance to varying couplings. Reflection positivity in two parallel layers then forces a further limit with Coulomb covariance. A four-current inequality and finite signed tests built from harmonic quadratures exclude that limit on the same sequence of scales. We describe a Lean formalization up to the susceptibility threshold and identify it with the usual critical point using classical phase results.
+\end{abstract}
+
+\section{The estimate and its consequences}
+In a finite box $\Lambda\subset\Z^3$ take spins $\sigma_x\in\{-1,1\}$ with probability proportional to
+\[
+  \exp\left(K\sum_{\substack{\{x,y\}\subset\Lambda\\\|x-y\|_1=1}}\sigma_x\sigma_y\right),
+  \qquad K\ge0.
+\]
+There is one term per unordered bond. With free boundary conditions and zero field, write $\avg{\cdot}_K$ for the infinite-volume limit. Put $G_K(x,y)=\avg{\sigma_x\sigma_y}_K$, $G_K(x)=G_K(0,x)$, and
+\[
+ Q_R=\{x\in\Z^3:\mx{x}\le R\},\qquad
+ X_R(K)=\sum_{x\in Q_R}G_K(x),\qquad B_R(K)=\sum_{x\in Q_R}G_K(x)^2.
+\]
+In particular $G_K(0)=1$. We use $|x|$ for Euclidean length. The susceptibility threshold is
+\[
+ \Ks=\sup\{K\ge0:\ \textstyle\sum_{x\in\Z^3}G_K(x)<\infty\}.
+\]
+\begin{theorem}\label{th:main}
+There are constants $C<\infty$ and $0<\delta<1$ such that for every $0\le K\le\Ks$ and all integers $1\le r\le R$,
+\begin{equation}\label{eq:main}
+ B_R(K)\le C\, (R/r)^{1-\delta} B_r(K).
+\end{equation}
+\end{theorem}
+\begin{corollary}\label{cor:spin}
+There is a finite $D$ such that for all $0\le K\le\Ks$ and integers $r\ge1$,
+\begin{equation}\label{eq:spin}
+ \sup_{\mx{x}\ge r}G_K(x)\le D r^{-1-\delta/2},
+ \qquad X_r(K)\le D r^{2-\delta/2}.
+\end{equation}
+\end{corollary}
+
+The relative estimate controls growth starting at every inner radius. A strict power bound on $B_R$ alone does not give this control. If the critical exponent is defined by $G_{\Kc}(x)=|x|^{-1-\eta+o(1)}$, the corollary implies $\eta\ge\delta/2>0$. We neither assume the existence of this exponent nor obtain a numerical value for the saving. For the other direction, the lower two-point bound of Duminil-Copin and Panis \cite[Theorem 1.3]{DP} gives $\eta\le1/2$ if the exponent exists.
+
+\paragraph{The endpoint.}
+We use the usual critical coupling $\Kc$ defined by onset of positive plus-state magnetization. The standard high-temperature expansion and Peierls argument give $0<\Kc<\infty$ in dimension three \cite[Chapter 3]{FV}. By Raoufi's invariant-state theorem \cite[Theorem 1]{Raoufi}, the translation-invariant free state is a mixture of the plus and minus states. Its even moments therefore equal those in the plus state. The sharpness theorem of Duminil-Copin and Tassion \cite[Theorem 2.1]{DCT} gives finite susceptibility for $K<\Kc$. For $K>\Kc$, positive association in the plus state gives $G_K(x)\ge m_+(K)^2>0$ for every $x$. Hence $\Ks=\Kc$, without a summability assumption at equality. These phase results enter only in interpreting the endpoint.
+
+\paragraph{Relation to other work.}
+The comparison and gradient arguments below are closely related to Aizenman and Duminil-Copin \cite[Section 5]{ADC}. We rely on Qiu's fixed-kernel rotation theorem \cite[Theorem B(ii)]{Qiu} and on Huang's four-colour method \cite{Huang,HuangLean}. The scales and couplings in our contradiction are selected by failure of \eqref{eq:main}. A fourth-cumulant bound confined to a separately selected subsequence of critical scales would not suffice. For a proposed extension of critical fourth-cumulant control to every sufficiently large radius, see also \cite{Narwhal}.
+
+Chang, Liu, Ma and Xu \cite[Theorems 2.11 and 2.12]{CLMX} state a uniform comparison $B_R\asymp X_R^2/R^3$ at criticality and a pointwise four-spin comparison at all configurations there. The first comparison, at the level of powers, permits $X_R\asymp R^2$ and $B_R\asymp R$. Theorem~\ref{th:main} excludes these powers and allows the coupling to vary below criticality. The second comparison would give a strong four-spin input at criticality. We derive the estimate needed for moving couplings in Section~\ref{sec:current}. Neither result of \cite{CLMX} is assumed. Section~\ref{sec:comparison} records one consequence of combining the two bubble bounds.
+
+\paragraph{Proof strategy.}
+We select a scale where a nearly linear bubble growth rate is maximal on a tail. This gives an upper bound at every fixed multiple of that scale. We pass to spatial profiles, obtain radiality by a category argument, and show that two signed transverse layers force a Coulomb profile after dilation. For the same realizing sequence, currents give a lower bound on a normalized fourth cumulant. Four signed measures then make this lower bound incompatible with site reflection positivity. All lattice observations are finite before the free-volume limit is taken in the current inequality.
+
+\section{Spatial estimates in the free state}\label{sec:lattice}
+
+We suppress $K$ when no confusion can arise. Translation invariance and invariance under signed coordinate permutations follow from exhaustion independence for free spin moments. We use the Griffiths inequalities, in particular $0\le G\le1$ and monotonicity in the couplings \cite[Chapter 3]{FV}. At a positive $K$, each fixed free spin moment is left continuous in $K$. Indeed it is the supremum of its continuous finite-volume values over boxes containing its marks and is nondecreasing. This applies to $B_r$ for each fixed $r$.
+
+\begin{lemma}\label{lem:mirrors}
+Let $\theta$ be reflection in $x_i=m/2$ or $x_i\pm x_j=m$ for integral $m$ and $i\ne j$. If $x,y$ are in the same closed half-space, then
+\[
+ G(x,\theta y)\le G(x,y).
+\]
+For a mirror through sites and a real polynomial $P$ of spins on one closed side, $\avg{P\,\theta P}\ge0$. In particular the bilinear form $\avg{P\,\theta Q}$ satisfies Cauchy--Schwarz on that side.
+\end{lemma}
+\begin{proof}
+Use finite reflection-invariant sets, for example the union of a box and its reflection, with induced bonds. For a site mirror, conditioning on the fixed spins makes the open halves independent and mirror images in law. The reflected square becomes the expectation of a conditional square.
+
+For the comparison, assign to each nonfixed pair on the chosen side the variables $s_x=(\sigma_x+\sigma_{\theta x})/2$ and $d_x=(\sigma_x-\sigma_{\theta x})/2$. Exactly one is nonzero. Condition on this choice at each pair, the fixed spins and the $s$ variables. Mirrored internal bonds contribute $2K(s_xs_y+d_xd_y)$ to the exponent. Bonds to fixed spins involve only $s$, and any bond joining the two open halves joins a vertex to its own mirror and contributes a constant under the conditioning. The nonzero $d$ variables thus form a zero-field ferromagnet. It follows that
+$G(x,y)-G(x,\theta y)=2\avg{d_xd_y}\ge0$
+by symmetry and the first Griffiths inequality, with $d=0$ at fixed sites. Pass to the free limit in each finite polynomial.
+\end{proof}
+
+\begin{lemma}\label{lem:grad}
+For each integer $r\ge1$ and $y\in Q_{\floor{r/3}}$ one has
+\begin{align}
+ G(z)&\le G(y) &&(\mx{z}\ge r),\label{eq:compare}\\
+ r\,|G(z+e_j)-G(z)|&\le4G(y) &&(\mx{z}\ge8r).\label{eq:gradient}
+\end{align}
+\end{lemma}
+\begin{proof}
+Axial mirrors show that decreasing any absolute coordinate increases $G$ weakly. In two nonnegative coordinates the diagonal reflection in $x_i-x_j=a$ takes $(a,b)$ to $(a+b,0)$, decreasing $G$ weakly by Lemma~\ref{lem:mirrors}. Thus $G(y)\ge G(\|y\|_1e_i)$ for any $i$. Use a largest coordinate of $z$ and $\|y\|_1\le r$ to get \eqref{eq:compare}.
+
+For a distinguished longitudinal coordinate and a transverse displacement $u$, put
+\[
+ q_n=2G(2n,0)+G(2n,u)+G(2n,-u),\qquad n\ge0,
+\]
+where the arguments give longitudinal and transverse coordinates. Use the difference between $\sigma_{(n,0)}+\sigma_{(n,u)}$ and the same sum on layer $n+2$ in the site-reflected square about layer zero. This gives
+$q_n-2q_{n+1}+q_{n+2}\ge0$.
+All the summands in $q_n$ are nonincreasing. For $n\ge2r$ the secant estimate gives
+\[
+ r(q_n-q_{n+1})\le q_{n-r}-q_n\le4G(y).
+\]
+The drop along a forward step starting at longitudinal coordinate $2n$ or $2n+1$ is bounded by $q_n-q_{n+1}$. This proves the claimed bound whenever the starting coordinate in the step direction is at least $4r$, or becomes so after reversing the edge and inverting both endpoints.
+
+In the remaining case let $w=z+e_j$. After a sign change in another coordinate we have $z_i=w_i\ge8r$ with $i\ne j$, and $|z_j|,|w_j|\le4r+1$. Diagonal reflections imply $G(z+e_i)\le G(w)$ and $G(w+e_i)\le G(z)$, since $z_i\ge|z_j|$ and $w_i\ge|w_j|$. Each sign of the desired difference is controlled by one of the longitudinal drops.
+\end{proof}
+
+The comparison and Cauchy--Schwarz give
+\begin{equation}\label{eq:coarse}
+ r^3G(z)^2\le27B_r\quad(\mx{z}\ge r),\qquad X_r^2\le27r^3B_r.
+\end{equation}
+Indeed $|Q_{\floor{r/3}}|\ge r^3/27$ and $|Q_r|\le27r^3$. Summing the first bound over $Q_R\setminus Q_r$ gives $B_R\le730(R/r)^3 B_r$ for $R\ge r\ge1$.
+
+\begin{proof}[Proof of Corollary~\ref{cor:spin} given Theorem~\ref{th:main}]
+Since $B_1\le27$, \eqref{eq:main} yields $B_r\le27Cr^{1-\delta}$. Apply \eqref{eq:coarse} with $D=27\sqrt C$.
+\end{proof}
+
+\section{A one-bubble bound for prescribed marks}\label{sec:current}
+
+We need a fourth-cumulant estimate on the very scales at which the
+two-point function is sampled. The coupling may change with the scale.
+The estimate below specializes Huang's two-pairing
+inequality \cite[Proposition 3.2, (13)]{Huang} to point marks and a diagonal
+observation kernel $b(u,v)=\mathbf{1}_{\{u=v\in U\}}$. We give the
+argument, including the fixed-total comparison of
+\cite[Proposition 3.1, (12)]{Huang}, to specify all normalizations. The
+coincident-mark version and the switches at a fixed total are also
+proved in Huang's Lean development \cite{HuangLean}. We do not use
+a conclusion about an independently selected sequence of radii.
+
+\begin{proposition}\label{prop:one-bubble}
+Let $G_K$ be the two-point function in a finite free cube or in the
+infinite-volume free state, at zero field and $K>0$. Write
+$(a_1,a_2,a_3,a_4)=(a,b,c,d)$ and
+\[
+  2J_K(a,b,c,d)=
+  \sum_{ij\mid kl}G_K(a_i,a_j)G_K(a_k,a_l)
+  -\langle \sigma_a\sigma_b\sigma_c\sigma_d\rangle_K ,
+\]
+where the sum is over the three pairings of the labels. Thus $-2J_K$
+is the fourth cumulant. Then
+\begin{equation}\label{eq:current-upper}
+  0\le J_K(a,b,c,d)\le
+  \min_{ij\mid kl}G_K(a_i,a_j)G_K(a_k,a_l).
+\end{equation}
+For a finite set $U$ suppose $0\le m\le G_K(a_i,z)\le H$ for every
+$i$ and $z\in U$. Then
+\begin{equation}\label{eq:one-bubble}
+ |U|^2m^8\le 8J_K(a,b,c,d)\,H^4
+        \sum_{z,y\in U}G_K(z,y)^2 .
+\end{equation}
+The marks may coincide with one another or with sites of $U$.
+\end{proposition}
+
+\begin{proof}
+Work first in a finite cube and suppress $K$. Write $E$ for the
+unordered nearest-neighbour edges. For a current $n\in\{0,1,\ldots\}^E$
+let $\partial n$ be the odd-degree vertices and put
+\[
+  Z_A=\sum_{\partial n=A}\prod_{e\in E}\frac{K^{n_e}}{n_e!},
+  \qquad Z=Z_\varnothing .
+\]
+Expanding each factor $\exp(K\sigma_x\sigma_y)$ once and summing the
+spins gives $\langle\prod_{x\in A}\sigma_x\rangle=Z_A/Z$.
+Source lists denote parity sets, so $aa=\varnothing$.
+For $q$ currents, fix their sum $M$ and label the $M_e$ copies of
+each edge. Each colouring by $q$ colours has weight
+\[
+ c_q(M)=Z^{-q}\prod_{e\in E}\frac{K^{M_e}}{M_e!}.
+\]
+Indeed the number of colourings with specified multiplicities on
+each edge is the product of the corresponding multinomial coefficients.
+Exchanging two colours along a path in their union toggles the two
+endpoints in both boundaries. Choosing the path from the union alone
+makes this an involution. Connectivity includes paths of length zero.
+
+\paragraph{Four colours at fixed total.}
+Fix $M$ with $\partial M=abcd$. Let $L$ count colourings with
+boundaries $(abcd,\varnothing,\varnothing,\varnothing)$ and $R_\pi$
+those with the pairs of $\pi$ in the first two colours, the pair
+containing label $1$ first, and the last two boundaries empty.
+Let $T$ count the latter colourings with all four marks in one
+component of the first two colours. Fix the two empty-boundary
+colours. In the remaining multigraph each component has an even number
+of labels counted with multiplicity. A first-colour boundary is feasible
+exactly when it is even in every component, and feasible boundaries
+have equal counts by path exchanges. If all labels are together,
+all three pairings contribute equally. Otherwise the split is two
+plus two and only the corresponding pairing contributes. Thus $T$
+is common to all pairings and
+\[
+  0\le T\le R_\pi,\qquad 2T=\sum_\pi R_\pi-L.
+\]
+Summing with $c_4(M)$ identifies $\sum_M c_4(M)T=J(a,b,c,d)$ and
+proves \eqref{eq:current-upper}. The same meeting identity holds with
+just two colours, by summing out the other two currents.
+
+The additional fact in Huang's comparison is $L^2\le\sum_\pi R_\pi^2$.
+Here is the sign argument. Index the four colours and, separately,
+the four labels by $F=(\Z/2\Z)^2$. Put $q(i)=i_1i_2$, $Pi=(i_2,i_1)$
+and $O_{ip}=(-1)^{q(i)+i\cdot p}/2$. At each vertex choose eight
+independent fair signs $s_p,t_p$, independently across vertices, and set
+\[
+ V_{h,i}=\sum_{p\in F} O_{ip}s_p t_{p+h}\qquad(h,i\in F).
+\]
+Every monomial in these sixteen entries has nonnegative expectation.
+Indeed express $s_p,t_p$ as powers of $-1$ with respective exponents
+$\alpha q(p)+u\cdot p+c_0$ and $\beta q(p)+v\cdot p+d_0$.
+These parametrizations of binary functions on $F$ are bijective, so
+the coefficients are independent uniform bits. With $\lambda=u+v$,
+$A=v+\beta\lambda$ and $D=c_0+d_0+q(\lambda)$, the four-term identity
+$\sum_p(-1)^{q(p)+w\cdot p}=2(-1)^{q(w)}$ gives
+\[
+ V_{h,i}=
+ \begin{cases}
+  2\mathbf{1}_{i=\lambda+\beta Ph}(-1)^{A\cdot h+D},
+       &\alpha=\beta,\\
+  (-1)^{P\lambda\cdot i+A\cdot h+D+\beta i\cdot h},
+       &\alpha\ne\beta .
+ \end{cases}
+\]
+In the first case average over $A,D$ at fixed $\lambda,\beta$.
+In the second average over $\lambda,A,D,\beta$, independent and
+uniform conditional on $\alpha\ne\beta$. In each case every surviving
+product has positive sign.
+
+Take the expected product of $V(x)\cdot V(y)$ over all edge copies
+$xy$, inserting $V_{0,i}$ at the vertex of each label $i$. It is
+nonnegative by expansion at the vertices. By orthogonality of $O$
+each edge factor is also
+$(\sum_p s_p(x)s_p(y))(\sum_p t_p(x)t_p(y))$.
+Expanding this way gives two colourings of the same copies with
+identical inserted colours. Sign averaging enforces the prescribed
+parities in both. Each inserted colour occurs an even number of times.
+The coefficient of $L^2$ is $\sum_p\prod_i O_{ip}=-1/4$.
+For a specified pairing the sum allowing equal colours is zero by
+row orthogonality, so the coefficient for distinct colours is $1/4$.
+This proves the square inequality, even with repeated vertices.
+Writing $B_\pi=R_\pi-T$ gives
+$\sum_{\pi<\rho} B_\pi B_\rho\le T^2$ by expansion. Hence for
+$\pi_0=12\mid34$, $\pi_1=13\mid24$ and $R_j=R_{\pi_j}$,
+\[
+ R_0R_1\le T(R_0+R_1).
+\]
+
+\paragraph{Visits and summation.}
+Now label the colours $1,2,3,4$. Let $S_z$ count colourings with boundary $a_i z$ in colour $i$.
+For either pairing group each pair colour with one empty-boundary
+colour. In each group take the component of its marked pair, rooted
+at the common site if the two marks coincide. Let $N$ count the
+sites of $U$ in both components. Then
+\[
+  S:=\sum_{z\in U}S_z=\sum_{R_j}N,\qquad
+  Q_j:=\sum_{R_j}N^2,\qquad S^2\le T(Q_0+Q_1),
+\]
+where the sums over $R_j$ run over its colourings. For the first
+identity switch within each group from $(uv,\varnothing)$ to
+$(uz,vz)$ along a path from $v$ to $z$. The reverse boundary forces
+that connection. Relabelling the colours gives the claimed count.
+For the inequality use $S^2\le R_jQ_j$ for each $j$ and add after
+division by $R_j$. The preceding product bound gives the result,
+and a vanishing $R_j$ forces $S=0$. Cauchy--Schwarz over $M$ yields
+\begin{equation}\label{eq:current-observation}
+ \left(\sum_{z\in U}\prod_{i=1}^4G(a_i,z)\right)^2
+ \le J(a,b,c,d)\sum_M c_4(M)(Q_0+Q_1).
+\end{equation}
+These sums converge since all counts are bounded by $4^{\sum_e M_e}$
+times a constant depending on $U$.
+
+For a pair $u,v$ in the finite cube let $C$ be the marked component of two independent
+currents with boundaries $uv,\varnothing$ under their normalized law.
+Put $p=G(u,v)$, $g=G(z,y)$, and let $g'$ be the correlation of $z,y$
+in the induced complement of $C$, set to zero if either site is absent. The normalization is well defined since $K>0$ and the cube is connected.
+We give the two-visit calculation of \cite{Huang}, equation~(10).
+Exposing $C$ leaves two independent empty-boundary currents outside,
+since every crossing edge has multiplicity zero. Replacing one exterior
+partition sum by the one with boundary $zy$ multiplies the weight by
+$g'$. This counts precisely the disconnected part of the $uv,zy$
+product. Also, switching $z,y$ on their connection event changes the
+boundaries to $uvzy,zy$, which force the event. In the exterior the
+same switch gives conditional connection probability $(g')^2$.
+Consequently
+\[
+ p\,\mathrm{E}g'=pg-J(u,v,z,y),\qquad
+ p\,\Pr(z,y\in C)+p\,\mathrm{E}[(g')^2]
+       =g\langle\sigma_u\sigma_v\sigma_z\sigma_y\rangle .
+\]
+Expanding $p\,\mathrm{E}[(g-g')^2]$ now gives
+\[
+ p\,\Pr(z,y\in C)
+ =g\bigl(G(u,z)G(v,y)+G(u,y)G(v,z)\bigr)
+   -p\,\mathrm{E}[(g-g')^2].
+\]
+This includes $z=y$. Expanding $N^2$ over ordered pairs $z,y$
+and summing over totals turns each pairing into two independent groups.
+Thus its contribution for $z,y$ is the product of the two left sides
+above. Each is at most $2H^2G(z,y)$. The two pairings give the
+factor $8$ in \eqref{eq:one-bubble}, since the observation sum is at
+least $|U|m^4$.
+
+For the free limit first retain the full product bound in
+\eqref{eq:current-observation}, dropping only the two nonnegative
+square corrections. Both sides then involve finitely many spin
+moments. Exhaust the lattice with the marks and $U$ fixed and apply
+the bounds $m,H$ only after passage to the limit. This proves the
+claim without a uniform rate of finite-volume convergence.
+\end{proof}
+
+\section{Selection and compactness away from the origin}\label{sec:scales}
+
+Consider sequences $0\le K_j<\Ks$, $R_j\to\infty$ and $h_j>0$, with real $R_j>0$. We call such a sequence admissible if
+\begin{equation}\label{eq:env}
+ \limsup_{j\to\infty}\frac{B_{\floor{a R_j}}(K_j)}{R_j^3 h_j^2}\le a
+ \qquad\text{for every }a>0.
+\end{equation}
+All $a$ refer to the same sequence. Define $f_j(x)=G_{K_j}(\floor{R_j x})/h_j$ on $\R^3\setminus\{0\}$, taking floors coordinatewise. Let $\mathcal F$ consist of all continuous limits of such samples, locally uniformly off the origin.
+
+\begin{lemma}\label{lem:select}
+If \eqref{eq:main} fails for every choice of $C,\delta$, an admissible sequence exists with integral $R_j$ and $R_j^3h_j^2=B_{R_j}(K_j)$.
+\end{lemma}
+\begin{proof}
+Set $L=j+2$, $\epsilon=1/L$ and $p=1-\epsilon$. Choose a violation
+\[
+ B_N(K)>730 L^3(N/r)^p B_r(K),\qquad 1\le r\le N.
+\]
+We can take $K<\Ks$ by left continuity at the endpoint. At this $K$, $B_s$ is bounded in $s$ by summability and $0\le G\le1$. Summability below the supremum also follows directly by monotonicity and comparison with a summable coupling above $K$. Choose $R\ge r$ maximizing $B_s/s^p$ on the integer tail $s\ge r$. The coarse bound after \eqref{eq:coarse} would give $B_R/R^p\le730 L^3 B_r/r^p$ if $R\le Lr$, which is impossible. Thus $R>Lr$. With these choices at each $j$, every fixed $a>0$ has $\floor{aR}\ge r$ eventually, and
+\[
+ B_{\floor{aR}}/B_R\le (\floor{aR}/R)^p\le a^p\longrightarrow a.
+\]
+Taking $h_j^2=B_{R_j}(K_j)/R_j^3$ proves the assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:compact}
+Every admissible sequence has a subsequence whose samples converge locally uniformly off the origin. The family $\mathcal F$ is compact for this convergence and is closed under $f\mapsto t f(t\,\cdot)$ for $t>0$. Its members satisfy $0\le f(x)\le 21/\mx{x}$. If Theorem~\ref{th:main} fails, $\mathcal F$ contains a nonzero member.
+\end{lemma}
+\begin{proof}
+For fixed $a>0$, put $r_j=\floor{aR_j}$. By \eqref{eq:coarse} and \eqref{eq:env},
+\[
+ \limsup_j\sup_{\mx{z}\ge r_j}G_{K_j}(z)/h_j
+ \le \sqrt{27}/a.
+\]
+This gives local boundedness and the stated envelope (take $a=\mx{x}/2$). In a small box about any $x\ne0$, one coordinate stays of constant sign and larger in modulus than $9a$ for suitable $a>0$. For large $j$, the lattice box swept out by the floors and the coordinate paths between them stays outside radius $8r_j$. Use \eqref{eq:gradient} with $y$ on the axis at $\floor{r_j/3}$. Its normalized correlation is bounded by the previous estimate with, say, $a/4$. Thus each step of the normalized grid function costs $O_a(R_j^{-1})$. Summing steps yields
+\[
+ |f_j(u)-f_j(v)|\le C_a\big(\|u-v\|_1+R_j^{-1}\big).
+\]
+Taking a diagonal subsequence on a countable dense set and using finite nets on compacta gives the claimed convergence, even though the samples are discontinuous.
+
+To see compactness of the entire family, let $f^{(n)}\in\mathcal F$. Choose one sample realizing $f^{(n)}$ to accuracy $1/n$ on $1/n\le\mx{x}\le n$, with scale at least $n$ and with the ratios in \eqref{eq:env} at most $a+1/n$ for the first $n$ positive rationals in a fixed enumeration. This diagonal sequence is admissible by monotonicity and rational approximation from above. Its convergent subsequence gives convergence of the corresponding $f^{(n)}$ to a member of $\mathcal F$. The topology is metrizable by compact exhaustion. Replacing $(R_j,h_j)$ by $(tR_j,h_j/t)$ proves dilation stability directly in \eqref{eq:env}.
+
+Finally take the sequence of Lemma~\ref{lem:select}. Eventually the annulus $Q_{R_j}\setminus Q_{\floor{R_j/2}}$ carries at least a third of $B_{R_j}$. It contains at most $27R_j^3$ sites, so some site in it has $G_{K_j}\ge h_j/9$. By \eqref{eq:compare} the same holds at $\floor{R_j x}$ for all $0<\mx{x}\le1/12$ and large $j$. A subsequential limit is nonzero.
+\end{proof}
+
+\section{From one kernel to a varying sequence}\label{sec:angular}
+
+A special point in the proof is that the coupling may depend on the observation scale. We use \cite[Theorem B(ii), equation (1.4)]{Qiu} in the following form. Let $g:\Z^3\to[0,1]$ be positive definite, invariant under signed permutations, and normalized by $g(0)=1$. Suppose the matrices
+\[
+ \big(g(z_p-\theta z_q)\big)_{p,q}
+\]
+are positive semidefinite for every finite list on the positive side of each of the site mirrors $z_1=0$, $z_1=z_2$ and the bond mirror $z_1=1/2$ (boundary sites included). For $M_n(g)=\sum_{z\in Q_n}g(z)$ and any integers $n_j\to\infty$,
+\begin{equation}\label{eq:qiu}
+ \frac{n_j^3}{M_{n_j}(g)}\big(g(v_j)-g(w_j)\big)\longrightarrow0
+\end{equation}
+whenever $v_j/n_j\to x$, $w_j/n_j\to y$ and $|x|=|y|>0$. Indeed an orthogonal map sends $x$ to $y$. Here $g$ is fixed throughout the limit.
+
+\begin{proposition}\label{prop:radial}
+Every $f\in\mathcal F$ is radial.
+\end{proposition}
+\begin{proof}
+Let $f_j\to f\ne0$ be a realizing sequence. Eventually $K_j>0$, since at zero coupling the off-diagonal correlations vanish. Put $u_k(z)=G_k(2z)$ for $0<k<\Ks$, let $S$ be the convex hull of these kernels and $H$ its closure in $[0,1]^{\Z^3}$ with the product topology. Ordinary positive definiteness is the positivity of spin squares. Doubling makes the bond mirror a site mirror at coordinate one in the original lattice. Lemma~\ref{lem:mirrors} gives all three forms. Each finite test is closed and linear in the kernel for fixed weights, so every $g\in H$ satisfies the hypotheses of \eqref{eq:qiu}. Each $g\in S$ also has bounded total mass, since it is a finite mixture of summable kernels.
+
+Fix $x,y$ of equal nonzero norm and $\varepsilon>0$. Write $n_j=\floor{R_j}$ and
+$\Delta_j g=g(\floor{R_j x/2})-g(\floor{R_j y/2})$.
+The two sampling points divided by $n_j$ tend to $x/2,y/2$. By \eqref{eq:qiu} and $R_j/n_j\to1$, the closed sets
+\[
+ H_N=\bigcap_{j\ge N}\{g\in H:R_j^3|\Delta_jg|\le\varepsilon M_{n_j}(g)\}
+\]
+cover $H$. This nonempty compact metrizable space is Baire. Some $H_N$ contains a relatively open set meeting $S$, say at $g$. There is one $0<t\le1$ with
+\[
+       g,\ (1-t)g+t u\in H_N\qquad(u\in S).
+\]
+Indeed a basic neighbourhood of $g$ tests only finitely many coordinates, and every coordinate changes by at most $t$. Subtracting the two tests gives
+\begin{equation}\label{eq:mix}
+ tR_j^3|\Delta_j u|\le\varepsilon\big(2(1-t)M_{n_j}(g)+tM_{n_j}(u)\big)
+ \qquad (j\ge N,\ u\in S).
+\end{equation}
+
+Take $u=u_{K_j}$. From \eqref{eq:env} with $a=1$ we have eventually $1\le B_{n_j}\le 2R_j^3h_j^2$, hence $R_j^3h_j\to\infty$. Coordinatewise monotonicity and \eqref{eq:coarse} give
+\[
+ M_{n_j}(u)\le X_{n_j}(K_j)\le\sqrt{54}\,R_j^3h_j.
+\]
+Thus $|\Delta_j u|/h_j\le10\varepsilon$ eventually, since $M_{n_j}(g)$ is bounded for the chosen $g$. Evaluating $f_j$ at $2\floor{R_jx/2}/R_j\to x$ and the analogous point for $y$ shows $|f(x)-f(y)|\le10\varepsilon$. Let $\varepsilon\downarrow0$. This argument requires no uniform rate in \eqref{eq:qiu}.
+\end{proof}
+
+\section{Two layers and a Coulomb limit}
+
+\begin{lemma}\label{lem:layers}
+Write $f(x)=F(|x|^2)$ for $f\in\mathcal F$. The function $r\mapsto rF(r^2)$ is nonincreasing for $r>0$.
+\end{lemma}
+\begin{proof}
+Restriction to an axis and axial comparison show that $F$ is continuous, nonnegative and nonincreasing on $(0,\infty)$. The envelope implies $F(s)\to0$ as $s\to\infty$.
+
+Fix $0<a<c$ and write $b=(a+c)/2$. For transverse $u\in\R^2$ set
+\[
+ H(u)=F(a^2+|u|^2)-2F(b^2+|u|^2)+F(c^2+|u|^2).
+\]
+This is a positive definite kernel of differences on $\R^2$. Indeed, given finitely many $u_i$ and coefficients $w_i$, place weights $w_i,-w_i$ at the lattice floors of $R_j(a/2,u_i)$ and $R_j(c/2,u_i)$. Apply site reflection positivity about the plane of first coordinate zero. Divide by $h_j$ and pass to the limit along a realization of $f$. Every scaled reflected separation tends to a nonzero vector, and the normal components tend to $a,b,b,c$. Local uniform convergence yields $\sum_{i,k}w_iw_kH(u_i-u_k)\ge0$.
+
+Individual layers can have infinite integral. For $0<A<B$, polar coordinates on the disk of radius $L$ give
+\begin{align*}
+ &\int_{|u|\le L}\big(F(A+|u|^2)-F(B+|u|^2)\big)\dd u\\
+ &\hspace{22mm}=\pi\left(\int_A^B F(s)\dd s-
+                 \int_{A+L^2}^{B+L^2}F(s)\dd s\right).
+\end{align*}
+The integrand is nonnegative and the last integral tends to zero. Applying this twice gives $H\in L^1(\R^2)$. Its integral is nonnegative. In fact for the square $W_L=[-L,L]^2$, Riemann sums and positive definiteness give
+\[
+ 0\le \frac{1}{|W_L|}\int_{W_L}\int_{W_L}H(u-v)\dd u\dd v
+ =\int_{\R^2}H(w)\frac{|W_L\cap(W_L+w)|}{|W_L|}\dd w.
+\]
+Use dominated convergence as $L\to\infty$. Consequently
+\[
+ 0\le\int_{\R^2}H=\pi\left(\int_{a^2}^{b^2} F(s)\dd s-
+                                 \int_{b^2}^{c^2} F(s)\dd s\right).
+\]
+Thus $P(r)=\int_1^{r^2}F(s)\dd s$ is midpoint concave, hence concave by continuity. Its derivative $2rF(r^2)$ is nonincreasing.
+\end{proof}
+
+\begin{proposition}\label{prop:coulomb}
+Failure of Theorem~\ref{th:main} implies the existence of an admissible sequence and $A>0$ such that, writing $d_j(x,y)=|x-y|/R_j$, for every $0<l<L<\infty$,
+\begin{equation}\label{eq:coulomb}
+ \sup_{\substack{x,y\in\Z^3\\l\le d_j(x,y)\le L}}
+ \left|\frac{G_{K_j}(x,y)}{h_j}-\frac{A}{d_j(x,y)}\right|\ \longrightarrow\ 0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take the nonzero profile of Lemma~\ref{lem:compact}, radial by Proposition~\ref{prop:radial}. By Lemma~\ref{lem:layers}, $A=\lim_{r\downarrow0}rF(r^2)$ exists and is positive. It is finite by the envelope on the axis. The dilates $t f(t\,\cdot)$ belong to $\mathcal F$ and converge pointwise to $A/|\cdot|$ as $t\downarrow0$. Compactness gives a subsequential limit in $\mathcal F$, necessarily this same function. By definition it has a realization satisfying \eqref{eq:env}. Apply local uniform convergence on the closed annulus to $(y-x)/R_j$ and use stationarity. This proves \eqref{eq:coulomb} on the new sequence. We no longer require equality in the normalization at radius one.
+\end{proof}
+
+\section{The four-spin test at the selected scales}\label{sec:marks}
+
+Suppose \eqref{eq:env} and \eqref{eq:coulomb} hold on one sequence. Write $R=R_j$, $h=h_j$, $K=K_j$, $n=\floor R$ and use the standard basis $e_1,e_2,e_3$. Eventually $K>0$ by \eqref{eq:coulomb}. Fix
+\[
+ b=-ne_3,\quad c=0,\quad d=ne_3,\quad
+ q_j(x)=J_K(x,b,c,d)/h^2,\quad D_j(x)=\max\{d_j(x,b),d_j(x,d)\}.
+\]
+The three fixed marks vary only through $n$. Define the core
+$V_R=\{x\in Q_{R/4}:x_1\ge R/8\}$.
+
+\begin{lemma}\label{lem:bounds}
+We have $q_j\ge0$. Eventually, uniformly for $x\in V_R$,
+\[
+ q_j(x)\ge c_A:=\frac{(A/24)^8}{8(2A)^4\,3}>0.
+\]
+For every fixed $L\ge3$, eventually for all $x\notin\{b,c,d\}$ with $1/2\le D_j(x)\le L$,
+\[
+ q_j(x)\le 8A^2/D_j(x).
+\]
+\end{lemma}
+\begin{proof}
+Nonnegativity is \eqref{eq:current-upper}. For the lower bound take $U=4ne_1+Q_n$. Its cardinality is at least $R^3$ for $R\ge2$ and $U-U\subset Q_{2R}$. All four marks lie in $Q_n$, so their distances to any point of $U$, divided by $R$, are between $1$ and $12$ for $R\ge2$. By \eqref{eq:coulomb} all four rows lie between $(A/24)h$ and $2Ah$ eventually. By \eqref{eq:env},
+\[
+  \sum_{z,y\in U}G_K(z,y)^2\le |U| B_{2R}(K)
+          \le 3|U| R^3h^2\le3|U|^2 h^2
+\]
+eventually. Substitute in \eqref{eq:one-bubble}. For the upper bound in the lemma, pair $x$ with the farther outer mark in \eqref{eq:current-upper}. Their correlation divided by $h$ is at most $2A/D_j(x)$ eventually by \eqref{eq:coulomb}. The remaining pair has scaled separation $n/R\ge1/2$, and hence normalized correlation at most $4A$.
+\end{proof}
+
+We will construct a finite signed linear combination of spins whose pairing with $q_j$ stays positive by Lemma~\ref{lem:bounds}. Its decomposition into four pieces will force that pairing to vanish by reflection positivity.
+
+\subsection{Finite probes from harmonic quadrature}
+
+We write $\|\cdot\|_{\rm TV}$ for the sum of absolute masses. Each probe below has its own site mirror. In scaled coordinates the probes stay a fixed positive distance from their mirrors.
+
+\begin{lemma}\label{lem:probes}
+Given $\varepsilon>0$, there exist $0<l<1$, $L\ge3$ such that at every sufficiently large $R=R_j$ there are four finitely supported signed measures $p_i$ on $\Z^3$, with axial site mirrors $\theta_i$ perpendicular to $e_1$ or $e_2$, having the following properties.
+\begin{enumerate}
+\item $\sum_i p_i=\delta_{x_*}-\nu$, where $x_*\in V_R$ and $\nu$ is a probability measure supported off $\{b,c,d\}$ in $1/2\le D_j\le L$. Moreover $\sum_x\nu(x)/D_j(x)\le\varepsilon$.
+\item $\|p_i\|_{\rm TV}\le L$. Its support lies on one side of $\theta_i$, with $b,c,d$ on the opposite side. All six points $b,c,d,\theta_i b,\theta_i c,\theta_i d$ have pairwise scaled distances in $[l,L]$.
+\item For $x,y$ in the support of $p_i$, $l\le d_j(x,\theta_i y)\le L$. For every such $y$,
+\begin{equation}\label{eq:potential}
+  \left|\sum_x\frac{p_i(x)}{d_j(x,\theta_i y)}\right|\le L^2/R.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Put $\rho(u)=(u_1^2+u_2^2)^{1/2}$ on $\R^3$ and start at $u_*=(r_0,0,0)$ with $r_0=3/16$. Choose $T>r_0$, $0<\lambda<r_0$, and an integer $N>0$, in that order, so that
+\begin{equation}\label{eq:budget}
+ \frac2T\le\frac{\varepsilon}{3},\qquad
+ \frac{\log(5T/(4r_0))}{\log(5T/(4\lambda))}\le\frac{\varepsilon}{6},
+ \qquad
+ \frac{24(5T/4)^2}{N\lambda^2}\le\frac{\varepsilon}{6}.
+\end{equation}
+These choices precede the choice of $R$. Take $R\ge\max(16,16/\lambda)$, let $l=\lambda/8$, $W=2+NT$, and increase $L$ if necessary to dominate $8W,2N,2/l^2$ and $3$. Let $\pi_R(u)=\floor{Ru}$ denote rounding to a lattice site.
+
+\paragraph{Choice of poles.}
+A point $u$ is active when $\lambda<\rho(u)<T$. Assign it to one of four indices $i=(k,s)$, $k\in\{1,2\}$, $s\in\{-1,1\}$, with $s u_k\ge 2\rho(u)/3$. This is possible since $\max(|u_1|,|u_2|)\ge\rho(u)/\sqrt2$. For this index the lattice mirror is
+\[
+  s z_k=m,\qquad m=\lceil \lambda R/8\rceil .
+\]
+The outer side is $s z_k\ge m$. For every $v$ in the closed ball of radius $\rho(u)/4$ about $u$ we have $s v_k\ge5\rho(u)/12$. Since $m/R\le3\lambda/16$ and rounding changes each scaled coordinate by at most $1/R\le\lambda/16$, both $v$ and $\pi_R(v)/R$ have scaled height at least $l$ above the mirror. Thus all the poles
+\[
+ Y_i=\{\theta_i z/R:z\in Q_{\lceil WR\rceil},\ s z_k\ge m\}
+\]
+are outside this ball at distance at least $l$. The list is finite and chosen before any of the distributions below.
+
+\paragraph{A common positive rule.}
+Replace an active parent $u$ by a probability measure on its sphere of radius $\rho(u)/4$ that matches the center values of the finite list
+\begin{equation}\label{eq:harmonic}
+ \log\rho(v),\qquad \rho(v)^2-\tfrac23|v-u|^2,\qquad
+ |v-y|^{-1}\quad(y\in Y_i).
+\end{equation}
+All are harmonic on a neighbourhood of the closed ball. The first is a planar logarithmic potential extended in the third direction. For the second, the two Laplacians are $4$ and $(2/3)6$. The last are Newton potentials in three dimensions. The vector of center values belongs to the convex hull of the vectors of boundary values. Indeed this hull is compact by finite-dimensional convexity. A separating functional would give a harmonic function with center value exceeding its maximum on the sphere, contrary to the maximum principle. This also follows by adding a sufficiently small positive multiple of $|v-u|^2$ and testing at the resulting interior maximum. Thus a \emph{finite} convex combination reproduces the entire list.
+
+Call the resulting probability measure $P_u$, taking $P_u=\delta_u$ for an inactive parent. In particular at an active parent
+\[
+  \E_{P_u}\log\rho=\log\rho(u),\qquad
+  \E_{P_u}\rho^2=\rho(u)^2+\rho(u)^2/24 .
+\]
+This construction is related to the walk on spheres \cite{Muller}. We require exact moment identities for finitely many functions and do not simulate the walk.
+
+\paragraph{Terminal cost.}
+Start with $\mu_0=\delta_{u_*}$ and set $\mu_{n+1}=\sum_u\mu_n(u)P_u$ up to $N$. All these measures have finite support. A child of an active parent has transverse radius between $3\rho(u)/4$ and $5\rho(u)/4$. Thus every node has transverse radius in $[3\lambda/4,5T/4]$ and Euclidean norm at most $r_0+NT/4$. The rounded sites lie in $Q_{\lceil WR\rceil}$ and miss the axis. The root rounds to $x_*=\pi_R(u_*)\in V_R$.
+
+Write $p_{\rm low}$ and $p_{\rm act}$ for the terminal masses at $\rho\le\lambda$ and $\lambda<\rho<T$, respectively. Preservation of the log moment gives
+\[
+ p_{\rm low}\log\frac{5T}{4\lambda}\le \log\frac{5T}{4r_0}.
+\]
+Active mass cannot increase since inactive parents are frozen. Summing the increments of the squared transverse moment gives
+$N(\lambda^2/24)p_{\rm act}\le(5T/4)^2$.
+For every rounded terminal site $z$, $D_j(z)\ge n/R\ge1/2$ by the distance between the two outer marks, where here $n=\floor R$. For $\rho\ge T$, some transverse coordinate after rounding has scaled magnitude at least $T/\sqrt2-1/R\ge T/2$. The upper bound $D_j(z)\le L$ follows from the node norm. For $\nu=(\pi_R)_*\mu_N$ we have
+\[
+ \sum_z\nu(z)/D_j(z)\le 2p_{\rm low}+2p_{\rm act}+2/T\le\varepsilon
+\]
+by \eqref{eq:budget}.
+
+\paragraph{Cancellation and rounding.}
+For each index take the signed measure
+\[
+ \widetilde p_i=\sum_{a=0}^{N-1}\;\sum_{\substack{u\ {\rm active}\\ i(u)=i}}
+              \mu_a(u)(\delta_u-P_u),\qquad p_i=(\pi_R)_*\widetilde p_i.
+\]
+Inactive terms have zero difference. Summing over the four indices telescopes to the root minus the terminal law, including after rounding. Each variation is at most $2N$. The height estimates give the lower separation from reflected sites. The size of the box and $m/R\le3\lambda/16$ give the upper bound $8W$. The reflected marks have transverse offset $2m/R\ge2l$, and distinct unreflected marks have separation at least $1/2$ in scaled coordinates. This proves the required separation assertions.
+
+For $y$ in the support of $p_i$, the pole $w=\theta_i y/R$ belongs to $Y_i$. The integral of $|v-w|^{-1}$ against $\widetilde p_i$ is zero by \eqref{eq:harmonic}. Both distances before and after rounding are at least $l$, so
+\[
+ \left|\frac{1}{|\pi_R(v)/R-w|}-\frac{1}{|v-w|}\right|
+ \le\frac{\sqrt3}{l^2 R}.
+\]
+Multiplication by the variation bound proves \eqref{eq:potential}. The cardinalities of the quadratures may grow with $R$ without affecting any constant.
+\end{proof}
+
+\subsection{Exclusion of a Coulomb profile}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Assume failure and use Proposition~\ref{prop:coulomb}. Apply Lemma~\ref{lem:probes} with $\varepsilon=c_A/(32A^2)$ and fix its constants before taking $j\to\infty$. Lemma~\ref{lem:bounds} gives, for all large $j$,
+\begin{equation}\label{eq:positive}
+ \sum_i\sum_x p_i(x) q_j(x)
+ = q_j(x_*)-\sum_x\nu(x)q_j(x)
+ \ge c_A-8A^2\varepsilon=3c_A/4 .
+\end{equation}
+
+Fix an index and abbreviate its probe and mirror by $p,\theta$. Define $P=\sum_x p(x)\sigma_x$. All expectations in what follows are at $K=K_j$. Write $\xi_j$ for the supremum error in \eqref{eq:coulomb} on $[l,L]$. Then
+\[
+ 0\le \frac{\avg{P\,\theta P}}{h}
+  \le A\|p\|_{\rm TV}\,\frac{L^2}{R}+\|p\|_{\rm TV}^2 \xi_j=o(1).
+\]
+Indeed replace each normalized reflected pair by $A/d_j(x,\theta y)$ and use \eqref{eq:potential}. The lower sign follows from Lemma~\ref{lem:mirrors}.
+
+Put $T_0=\sigma_b\sigma_c\sigma_d$ on the opposite side. All correlations between distinct sites among the six marks are $O(h)$ by their separation. The Gaussian upper bound on even Ising moments \cite[Eq.~(6.44)]{ADC} gives $\avg{T_0\,\theta T_0}=O(h^3)$, by summing the fifteen pairings. A weaker constant also suffices. Reflected Cauchy--Schwarz on $P$ and $\theta T_0$ now gives
+\[
+ |\avg{P T_0}|^2\le\avg{P\,\theta P}\avg{T_0\,\theta T_0}=o(h^4).
+\]
+With a single mark $u\in\{b,c,d\}$ in place of the triple, the analogous bound is $|\avg{P\sigma_u}|^2=o(h^2)$. Each disconnected term pairs this with a correlation of the other two marks, which is $O(h)$. Expanding the definition of $J_K$ therefore yields $\sum_x p(x)q_j(x)=o(1)$. There are exactly four probes, contradicting \eqref{eq:positive}. This proves the theorem.
+\end{proof}
+
+\section{Comparison with the critical bubble estimate}\label{sec:comparison}
+
+The following deduction is separate from the proof above. At $K=\Kc$ assume the upper comparison of Chang, Liu, Ma and Xu \cite[Theorem 2.11]{CLMX},
+\begin{equation}\label{eq:clmx}
+ B_R\le C_0 X_R^2/R^3,\qquad C_0\ge1 .
+\end{equation}
+With \eqref{eq:coarse} and \eqref{eq:main} it gives
+\[
+ X_R/X_r\le(27CC_0)^{1/2}(R/r)^{2-\delta/2}.
+\]
+It also yields strict lower growth. Choose an integer $M\ge2$ with $27C_0/M^3\le1/4$. For $R\ge Mr$, $X_r^2\le27r^3B_R\le X_R^2/4$. By Cauchy--Schwarz on the annulus,
+\[
+ B_R-B_r\ge\frac{(X_R-X_r)^2}{27R^3}
+ \ge \frac{X_R^2}{108R^3}\ge\frac{B_R}{108C_0}.
+\]
+Iteration on scales $M^k r$ and monotonicity give $B_R/B_r\ge c(R/r)^\alpha$ for $R\ge r\ge1$, with $\alpha=-\log(1-1/(108C_0))/\log M>0$. Using \eqref{eq:clmx} at $R$ and \eqref{eq:coarse} at $r$ yields
+\[
+ c'(R/r)^{(3+\alpha)/2}\le X_R/X_r
+       \le (27CC_0)^{1/2}(R/r)^{2-\delta/2}.
+\]
+In particular, under \eqref{eq:clmx}, if the critical exponent exists in the sense specified in Section~1, it lies in $[\delta/2,(1-\alpha)/2]$. Indeed summing the pointwise upper bound $G_{\Kc}(x)\le |x|^{-1-\eta+\epsilon}$ outside a fixed cube gives $X_R=O_\epsilon(R^{2-\eta+\epsilon})$ for $\eta\le1/2$, and the lower growth estimate applies with $r=1$. The upper endpoint $\eta\le1/2$ used here already follows from \cite{DP}. This deduction is conditional on the separate preprint estimate, whereas Theorem~\ref{th:main} and Corollary~\ref{cor:spin} do not use it.
+
+\section{Formal verification and scope}\label{sec:formal}
+
+A Lean 4.29.0 development uses the free correlation along the cubic exhaustion in \cite{IsingLean}, with interaction strength one, field zero and inverse temperature $K$. Coincident spin marks cancel by symmetric difference. The following are selected declarations in the namespace \lean{StrictIsing.Cubic}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Declaration & Mathematical content\\
+\midrule
+\lean{one_bubble_free} & Fixed marks and a finite observation set\\
+\lean{gradient_pointwise} & Uniform one-step lattice estimate\\
+\lean{spatial_obstruction} & A nonzero limit if the relative estimate fails\\
+\lean{fixed_angular_free} & Angular limit on the closed hull of mixtures\\
+\lean{realize_radial} & A nonzero radial limit yields a Coulomb sequence\\
+\lean{newton_free} & Signed tests with arbitrary terminal tolerance\\
+\lean{exclude_free} & Exclusion on the realizing sequence\\
+\lean{relative_free} & Theorem~\ref{th:main} at the susceptibility threshold\\
+\lean{power_free} & Corollary~\ref{cor:spin} at the same threshold\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The development includes adaptations of the fixed-total arguments in \cite{HuangLean} and the kernel theorem in \cite{QiuLean}. The current expansion uses ordered edge occurrences and a common Taylor factorial in place of multiplicity vectors. The six-point estimate is proved with the weaker constant $51$ in place of $15$, which suffices for the limiting argument. The proofs of the two main declarations have no extra theorem parameters. Both a module build and a build combining the local arguments produced the same audit of 26 signatures and 435 axiom reports. The only reported axioms were propositional extensionality, classical choice and soundness of the quotient construction.
+
+The formal definition of $\Ks$ uses the real supremum, which in Lean takes the value zero for a set unbounded above. At a nonpositive endpoint the result follows from the independent state. Thus the absence of theorem parameters alone does not establish a nontrivial phase transition. The identification lemma in the file \lean{Bridge.lean} takes subcritical summability and a supercritical uniform positive lower bound as hypotheses. Their justification in Section~1, nontriviality of the transition, and the comparison in Section~\ref{sec:comparison} lie outside the formal claim.
+
+\paragraph{Availability.}
+The checks refer to the development \lean{cubic-ising-spin}, revision \lean{e148fee74e64}. Inquiries about the source or the verification logs may be sent to the contributor. The mathematical proof is given here in full, subject to the cited results.
+
+\paragraph{Provenance.}
+This work was developed with extensive use of OpenAI's Codex. The human contributor set the research direction and requested rigorous proofs, formalization, and checks of prior work. AI systems developed mathematical arguments, wrote and revised the manuscript and Lean code, and assisted with literature searches and internal checks. The Lean checks concern the stated formal propositions. They do not constitute an independent review of the manuscript.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{3pt}
+\bibitem{ADC}
+M. Aizenman and H. Duminil-Copin.
+Marginal triviality of the scaling limits of critical 4D Ising and $\lambda\phi^4_4$ models.
+\emph{Ann. of Math.} \textbf{194} (2021), 163--235.
+\href{https://arxiv.org/abs/1912.07973}{arXiv:1912.07973}.
+
+\bibitem{CLMX}
+C.-M. Chang, R. Liu, W.-J. Ma and F. Xu.
+From the 3D lattice Ising model to the Ising CFT. I. A non-Gaussian interacting quantum field theory.
+\href{https://hexagonmath.org/2612.02172v1}{Hexagon 2612.02172v1} (2026).
+
+\bibitem{DP}
+H. Duminil-Copin and R. Panis.
+New lower bounds for the (near) critical Ising and $\varphi^4$ models' two-point functions.
+\emph{Commun. Math. Phys.} \textbf{406} (2025), 56.
+\href{https://arxiv.org/abs/2404.05700}{arXiv:2404.05700}.
+
+\bibitem{DCT}
+H. Duminil-Copin and V. Tassion.
+A new proof of the sharpness of the phase transition for Bernoulli percolation and the Ising model.
+\emph{Commun. Math. Phys.} \textbf{343} (2016), 725--745.
+\href{https://arxiv.org/abs/1502.03050}{arXiv:1502.03050}.
+
+\bibitem{FV}
+S. Friedli and Y. Velenik.
+\emph{Statistical Mechanics of Lattice Systems. A Concrete Mathematical Introduction}.
+Cambridge University Press, 2017.
+\href{https://unige.ch/math/folks/velenik/smbook/Ising_Model.pdf}{Chapter 3}.
+
+\bibitem{Huang}
+T. C. Huang.
+A one-bubble inequality and non-Gaussian limits of the critical three-dimensional Ising model.
+\href{https://hexagonmath.org/2612.01421v1}{Hexagon 2612.01421v1} (2026).
+
+\bibitem{HuangLean}
+T. C. Huang.
+\href{https://github.com/tzu-chen/ising-fourth-cumulant/tree/25d4b98ded2f2e8093a53fb0a7ac6d5cbd1ff416}{Ising fourth cumulants}.
+Companion Lean sources, revision \lean{25d4b98ded2f} (2026).
+
+\bibitem{Muller}
+M. E. Muller.
+Some continuous Monte Carlo methods for the Dirichlet problem.
+\emph{Ann. Math. Statist.} \textbf{27} (1956), 569--589.
+\href{https://doi.org/10.1214/aoms/1177728169}{doi:10.1214/aoms/1177728169}.
+
+\bibitem{Narwhal}
+Nihilist Narwhal.
+Fourth cumulants at every scale in the critical three-dimensional Ising mode.
+\href{https://hexagonmath.org/2612.01832v1}{Hexagon 2612.01832v1} (2026).
+
+\bibitem{IsingLean}
+phasetr and contributors.
+\href{https://github.com/phasetr/ising-model/tree/bb1a2dd19c8b70f33201daf130729ddb4790b66f}{Ising model in Lean}.
+Revision \lean{bb1a2dd19c8b} (2026).
+
+\bibitem{Qiu}
+Z. Qiu.
+Universal rotational invariance of two-point functions in cubic lattice models: Ising, Potts and $O(N)$.
+\href{https://arxiv.org/abs/2611.35889v1}{arXiv:2611.35889v1} (2026).
+
+\bibitem{QiuLean}
+Z. Qiu.
+Lean formalization of \cite{Qiu}, version 1.0.0 (2026).
+\href{https://doi.org/10.5281/zenodo.24557203}{Zenodo 24557203},
+\href{https://github.com/whyihaveyou/rp-rotation-lean/tree/371626b2359e5b23be0e87f1473fa389364db8a7}{revision \lean{371626b2359e}}.
+
+\bibitem{Raoufi}
+A. Raoufi.
+Translation-invariant Gibbs states of Ising model: general setting.
+\href{https://arxiv.org/abs/1710.07608}{arXiv:1710.07608} (2017).
+\end{thebibliography}
+\end{document}

@@ -13,7 +13,7 @@ for line in (manuscript / "SHA256SUMS").read_text().splitlines():
         raise SystemExit(f"Manuscript file changed: {name}")
 print("Manuscript checksums match")
 for script in [root / "checks/diagram.py", root / "checks/reflection.py",
-               root / "checks/words.py", *sorted(manuscript.glob("*_check.py"))]:
+               root / "checks/words.py"]:
     output = subprocess.check_output([sys.executable, "-B", script.name], cwd=script.parent)
     if output != script.with_suffix(".log").read_bytes():
         raise SystemExit(f"Output changed: {script.name}")

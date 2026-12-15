@@ -1,6 +1,6 @@
 # Free-state current and gradient inequalities
 
-**15 December 2026 · lattice proofs, updated for the fourth verification package**
+**15 December 2026 · lattice proofs for Sections 2–4**
 
 [Root statements](StrictIsing.lean) · [Lean audit](checks/axioms.log) · [Geometric construction](SPHERES.md) · [Literature](PRIOR_ART.md)
 

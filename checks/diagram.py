@@ -1,9 +1,9 @@
-"""Exact finite-graph checks for manuscript/Current.md, equations (3), (6), (7).
+"""Exact finite-graph checks for Section 3 of the paper and Theorem 1 of LATTICE.md.
 
 Run from the repository root with Python 3 (standard library only):
     python3 checks/diagram.py | diff -u checks/diagram.log -
 
-We check (3) and the result of substituting (7) for both groups in (6),
+We check the one-bubble inequality and the two-pairing diagram bound
 for every choice of two distinct pairings. We do not enumerate currents.
 These finite tests are independent checks of the spin-moment consequences,
 not proofs of the random-current identities or of infinite-volume theorems.
@@ -72,12 +72,12 @@ def check(g, sites):
     m, h = min(rows), max(rows)
     bubble = sum(g[z ^ w] ** 2 for z in sites for w in sites)
     if len(sites) ** 2 * m**8 > 4 * twice_j * h**4 * bubble:
-        raise ArithmeticError("equation (3) failed")
+        raise ArithmeticError("one-bubble inequality failed")
 
     star = sum(g[a ^ z] * g[b ^ z] * g[c ^ z] * g[d ^ z] for z in sites)
 
     def visit(i, j, z, w):
-        # The right-hand side of (7) multiplied by g[0]^3.
+        # The two-visit bound multiplied by g[0]^3.
         return g[z ^ w] * (g[i ^ z] * g[j ^ w] + g[i ^ w] * g[j ^ z])
 
     def diagram(i, j, k, l):
@@ -90,7 +90,7 @@ def check(g, sites):
     diagrams = (diagram(a, b, c, d), diagram(a, c, b, d), diagram(a, d, b, c))
     for p, q in combinations(diagrams, 2):
         if 2 * star**2 > twice_j * (p + q):
-            raise ArithmeticError("combined consequence of (6) and (7) failed")
+            raise ArithmeticError("two-pairing bound failed")
     return star > 0
 
 
@@ -127,7 +127,7 @@ def main():
         print(f"n={n}: graphs={count}, cases={count * len(subsets)}, positive star={nonzero}")
     print(f"Graph data SHA-256 = {digest.hexdigest()}")
     print(f"PASS: graphs={graphs}, cases={cases}, positive star={positive}")
-    print(f"Equation (3) checks={cases}, two-pairing checks={3 * cases}")
+    print(f"One-bubble checks={cases}, two-pairing checks={3 * cases}")
 
 
 if __name__ == "__main__":

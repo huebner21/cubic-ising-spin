@@ -1,8 +1,12 @@
-# Cubic Ising spin decay
+# Strict relative bubble growth and spin decay in the three-dimensional Ising model
 
 **K. Hübner** · [k.a.huebner@web.de](mailto:k.a.huebner@web.de) · [ORCID 0009-0001-6425-9527](https://orcid.org/0009-0001-6425-9527)
 
-**Fourth verification package · 15 December 2026 · Research for independent review**
+[Read the paper (PDF)](manuscript/Strict-relative-bubble-growth.pdf) · [LaTeX source](manuscript/main.tex) · [Main Lean declarations](StrictIsing.lean#L227-L232) · [Prior work](PRIOR_ART.md)
+
+**15 December 2026 · Preprint for independent review**
+
+The paper and source in `manuscript/` correspond to the same submission. The Lean files match the checked revision `e148fee74e64` cited in Section 9. References to earlier working notes in Lean comments refer to that revision.
 
 The [proof guide](PROOF.md) and [Lean proof](StrictIsing.lean) concern the free infinite-volume zero-field nearest-neighbour Ising ferromagnet on $\mathbb Z^3$. For $B_R(K)=\sum_{\|x\|_\infty\le R}G_K(x)^2$, the main estimate is
 $$
@@ -19,7 +23,7 @@ for a single $C<\infty$ and $\delta\in(0,1)$. Consequently $G_K(x)=O(\|x\|_\inft
 | `relative_free` | Uniform strict relative bubble growth |
 | `power_free` | Uniform strict two-point and box-susceptibility upper bounds |
 
-All five statements have no input hypotheses beyond the arguments and definitions of the mathematical properties. The [older Fourier package](FRONTIER.md) is unnecessary for this proof. See the [audited signatures and dependencies](checks/axioms.log).
+All five statements have no input hypotheses beyond the arguments and definitions of the mathematical properties. The proof uses the radial argument in Sections 5–7. See the [audited signatures and dependencies](checks/axioms.log).
 
 **Scope.** The formal endpoint is the real supremum $K_\chi$ of the couplings with finite free susceptibility. [Bridge](StrictIsing/Bridge.lean) proves its identification from two phase estimates. The external proofs that the transition is nontrivial and that $K_\chi=K_c$ in the usual physical convention are discussed in [the guide](PROOF.md#interpreting-the-endpoint). The strict power bound gives no value for $K_c$ or the saving, and makes no assumption that a critical exponent exists.
 
@@ -28,11 +32,11 @@ All five statements have no input hypotheses beyond the arguments and definition
 1. [Current proof and scope](PROOF.md), including the use of fixed-kernel rotational invariance for moving couplings.
 2. [Finite currents and lattice gradient](LATTICE.md), [finite spherical probes](SPHERES.md) and [root declarations](StrictIsing.lean).
 3. [Prior art](PRIOR_ART.md), including the 15 December comparison and the source credits for [Huang](third_party/Huang/README.md) and [Qiu](third_party/Qiu/README.md).
-4. [Initial validation](VALIDATION.md), [earlier conditional route](FRONTIER.md) and [original manuscript](manuscript/Spin.md) are historical. The [original PDF](manuscript/Cubic_Ising_Spin_Decay.pdf) predates the shorter radial argument. The energy and coupling applications in the historical material are outside the verified result.
+4. Section 8 of the [paper](manuscript/Strict-relative-bubble-growth.pdf) combines the main estimate with Theorem 2.11 of [Chang, Liu, Ma and Xu](https://hexagonmath.org/2612.02172v1). This conditional deduction lies outside the Lean verification. The main estimate is independent of that preprint.
 
 ## Reproduce the checks
 
-Python 3.9 or later and its standard library suffice for the finite controls and the integrity check of the stored audit.
+The three finite checks test the one-bubble bound and two-pairing expansion, reflection comparisons and the four-colour Taylor expansion. Python 3.9 or later with its standard library suffices to reproduce them, verify the paper files and check the recorded audit. Run from the repository root.
 
 ```sh
 python3 -B checks/verify.py
@@ -60,6 +64,8 @@ lake build StrictIsing
 lake env lean -DwarningAsError=true checks/Audit.lean
 ```
 
-The [build record](checks/original.log) describes the checks with pinned dependencies. A fresh network installation was not tested. An axiom audit detects extra logical assumptions used as axioms. Mathematical hypotheses of a conditional statement remain visible in its type.
+The [build record](checks/original.log) records the development history. Its final entry describes the Lean checks for this paper. Earlier counts include exploratory controls that are outside this release. A fresh network installation was not tested. An axiom audit detects extra logical assumptions used as axioms. Mathematical hypotheses of a conditional statement remain visible in its type.
 
-This work was developed with AI assistance. The formal verification is separate from peer review, priority assessment and verification of the correspondence between the mathematical definitions and the physical model.
+## Provenance
+
+K. Hübner directed this research and has checked and understood parts of it. OpenAI Codex was used extensively to develop arguments, implement and adapt Lean code, compare prior work, and draft and revise the paper. The text is primarily AI-generated. The Lean audit concerns the formal statements. Independent review of the mathematics and of the correspondence with the paper remains important.
