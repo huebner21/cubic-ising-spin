@@ -1,10 +1,15 @@
+import StrictIsing.Spheres
+import StrictIsing.TwoVisit
+import StrictIsing.Assemble
+import StrictIsing.Gradient
+import StrictIsing.Endpoint
 import StrictIsing.Newton
 import StrictIsing.Continuum
 import StrictIsing.Geometry
 import StrictIsing.Lebowitz
 import IsingModel.TranslationInvariance.InfiniteCorrelation
 
-/-! The top-level theorems are conditional. See FRONTIER.md. -/
+/-! Free-state inequalities and the remaining continuum reduction. See LATTICE.md. -/
 noncomputable section
 namespace StrictIsing.Cubic
 open IsingModel IsingModel.Ambient
@@ -88,5 +93,97 @@ theorem power_from_estimates (h : 0 < Kχ)
     (fourier : FourierInput) (newton : NewtonInput) : StrictPower :=
   power_of_relative cmp (relative_from_estimates h (fun k hk he => cmp k hk he.le)
     currents gradient fourier newton)
+
+open FourColour Filter
+
+/-- All source coincidences are allowed. -/
+theorem finite_currents_free {k : ℝ} (hk : 0 < k) (U : Finset Site) (a b c d : Site) :
+    FiniteCurrents k U a b c d :=
+  Words.finite_currents_of_visits
+    (fun {_ _} h {_ _ _ _} ha hb hz hy => Words.visits_bound h ha hb hz hy) hk U a b c d
+
+theorem currents_free : CurrentInput :=
+  Words.current_of_visits
+    (fun {_ _} h {_ _ _ _} ha hb hz hy => Words.visits_bound h ha hb hz hy)
+
+/-- Free infinite-volume fourth cumulant inequality for arbitrary finite observation sets. -/
+theorem diagram_free {k : ℝ} (hk : 0 < k) (U : Finset Site) (a b c d : Site) :
+    0 ≤ deficit k a b c d ∧
+    observation U (pair k) a b c d ^ 2 ≤
+      deficit k a b c d * diagram U (pairRow (pair k)) a b c d :=
+  limit_diagram (Gn := fun n x y => stage k ({x} ∆ {y}) n)
+    (Mn := stage k (marks a b c d)) (fun x y => moment_limit hk ({x} ∆ {y}))
+    (moment_limit hk _) ((finite_currents_free hk U a b c d).mono fun _ data => data.some.bound)
+
+theorem one_bubble_free {k m h : ℝ} {a b c d : Site} {U : Finset Site}
+    (hk : 0 < k) (hm : 0 ≤ m) (hr : Rows U (pair k) a b c d m h) :
+    (U.card : ℝ) ^ 2 * m ^ 8 ≤
+      8 * deficit k a b c d * h ^ 4 * (∑ z ∈ U, ∑ y ∈ U, pair k z y ^ 2) :=
+  one_bubble hk (finite_currents_free hk U a b c d) hm hr
+
+theorem window_free : WindowInput := window_of_current currents_free stationary
+
+theorem gradient_free : GradientInput :=
+  gradient_of_orders stationary_nonneg (fun k hk _ => comparison_free k hk)
+    (fun _ hk i z hz => Folding.axis_step reflected_order hk i z hz)
+    (fun _ hk i j z hij hz => Folding.diagonal_step reflected_order hk i j z hij (by omega))
+
+/-- A pointwise form that uses no scaling sequence or critical parameter. -/
+theorem gradient_pointwise {k : ℝ} (hk : 0 ≤ k) {r : ℕ} (hr : 1 ≤ r)
+    (i j : Fin 3) (z y : Site) (hi : 8 * (r : ℤ) ≤ |z i|)
+    (hy : y ∈ cubicBox 3 (r / 3)) :
+    (r : ℝ) * |pair k 0 z - pair k 0 (z + Pi.single j (1 : ℤ))| ≤ 4 * pair k 0 y := by
+  rcases hk.eq_or_lt with rfl|hp
+  · have vanish (x : Site) (hx : x ≠ 0) : pair 0 0 x = 0 := by
+      have hm : (({0} : Finset Site) ∆ {x}).Nonempty := ⟨0, by simp [symmDiff, Ne.symm hx]⟩
+      exact correlationInfinite_beta_zero_vanish (latticeGraph 3) (cubicExhaustion 3) 1 0 _ hm
+    have hz : z ≠ 0 := by intro h; rw [h, Pi.zero_apply, abs_zero] at hi; omega
+    have hs : z + Pi.single j (1 : ℤ) ≠ 0 := by
+      intro h
+      have he := congrFun h i
+      have hab := abs_cases (z i)
+      by_cases hj : i = j
+      · subst j; simp at he; omega
+      · simp [hj] at he; omega
+    rw [vanish z hz, vanish _ hs, sub_self, abs_zero, mul_zero]
+    exact mul_nonneg (by norm_num) (pair_bounds le_rfl _ _).1
+  apply Gradient.edge stationary_nonneg
+    (fun _ h a x hx => Folding.axis_step reflected_order h a x hx)
+    (fun _ h a b x hab hx => Folding.diagonal_step reflected_order h a b x hab (by omega))
+    hp hr _ i j z hi
+  intro u a hu
+  apply comparison_free k hp.le r hr u _ y hy
+  intro h
+  have he := mem_cubicBox.mp h a
+  omega
+
+theorem spatial_compact_free : IsCompact spatialFamily :=
+  spatialFamily_compact (fun k hk _ => comparison_free k hk)
+    (fun K R h hs => (gradient_free K R h hs).tail hs)
+
+theorem spatial_obstruction (bad : ¬ RelativeBubbleBound bubble Kχ) :
+    ∃ f ∈ spatialFamily, f ≠ 0 ∧
+      ∀ x : Punctured, ‖x.val‖ ≤ 1 / 12 → 1 / 9 ≤ f x := by
+  have hp : 0 < Kχ := lt_of_not_ge (fun h => bad (relative_of_nonpos h))
+  exact (spatial_consequence hp (fun k hk _ => comparison_free k hk) gradient_free bad).2
+
+theorem exclude_of_newton (newton : NewtonInput)
+    {K R h : ℕ → ℝ} {A : ℝ} (ha : 0 < A) (hs : BubbleScales bubble Kχ K R h) :
+    ¬ Coulomb K R h A :=
+  exclude window_free (reflection_of_newton currents_free window_free newton) sign_free ha hs
+
+/-- The outstanding inputs concern the continuum analysis. -/
+theorem relative_from_analysis (fourier : FourierInput) (newton : NewtonInput) :
+    RelativeBubbleBound bubble Kχ := by
+  by_contra bad
+  obtain ⟨f,hf,hn,_⟩ := spatial_obstruction bad
+  obtain ⟨K,R,h,A,ha,hs,hu⟩ := fourier.realize stationary_nonneg spatial_compact_free ⟨f,hf,hn⟩
+  exact exclude_of_newton newton ha hs hu
+
+theorem power_from_analysis (fourier : FourierInput) (newton : NewtonInput) : StrictPower :=
+  power_of_relative (fun k hk _ => comparison_free k hk) (relative_from_analysis fourier newton)
+
+theorem power_from_spheres (fourier : FourierInput) (spheres : SphereInput) : StrictPower :=
+  power_from_analysis fourier (newton_of_spheres spheres)
 
 end StrictIsing.Cubic

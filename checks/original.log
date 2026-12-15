@@ -33,3 +33,24 @@ Two trailing blank lines in Lean sources were removed after compilation.
 The regenerated combined source agrees ignoring blank lines (diff -B).
 Five Python checks reproduced their exact logs, including reflection.py.
 No fresh network installation was attempted.
+
+Third verification on 15 December 2026
+Lean 4.29.0 with the same pinned upstream checkout and Mathlib, warnings as errors.
+Reused the 27 original modules in the second package and prebuilt dependencies.
+Compiled 31 additional modules against their original imports
+  Huang MirrorDef MirrorOrder Planes Comparison Gradient Endpoint
+  Reindex Words Parity BoxDef BoxWords Allocation MaskDef Atoms Transfer
+  Restricted Groups Cluster Cut AtomCut Variance Single Meeting TwoVisit Assemble
+  Potential Packet Stopping PatchPlane Spheres
+Compiled StrictIsing.lean and checks/Audit.lean. Some source files received
+whitespace-only cleanup before the separate combined verification.
+Recompiled Huang separately for the combined verification and generated
+Combined.lean from all 57 other local modules, the root and the audit.
+The combined verification used the actual upstream imports, with no extraction
+of upstream declaration bodies. Both runs completed with exit code zero.
+17 checked signatures. 332 reports, each [propext, Classical.choice, Quot.sound].
+Both log files agreed byte for byte.
+Audit log SHA-256 1e8738d181669f4a9a1fc8d03ffa5235252ee1646e44245856201505bf98fd81
+Six Python controls reproduced their exact logs, including 983040 coefficient
+comparisons for the square graph in checks/words.py.
+The local runs used direct Lean invocations. No fresh network install tested.

@@ -9,10 +9,8 @@ if [ -d "$code/.git" ]; then
 fi
 lean --version | grep 'version 4.29.0'
 if [ -z "${UPSTREAM_LEAN_PATH:-}" ]; then
-  (cd "$code" && lake build IsingModel.Lattice IsingModel.AmbientLattice.Defs.Correlation \
-    IsingModel.InfiniteVolume.MonotoneBeta IsingModel.BetaDerivative IsingModel.FieldDerivative \
-    IsingModel.Inequalities.MonotonicityExtremal IsingModel.PartitionFunctionIso \
-    IsingModel.Inequalities.Lebowitz.Cor435)
+  deps="$(awk '$1 == "import" && $2 ~ /^(IsingModel|Mathlib)\./ {print $2}' StrictIsing.lean StrictIsing/*.lean | sort -u)"
+  (cd "$code" && lake build $deps)
   UPSTREAM_LEAN_PATH="$(cd "$code" && lake env printenv LEAN_PATH)"
 fi
 export LEAN_PATH="$out:$(python3 - "$code" "$UPSTREAM_LEAN_PATH" <<'PY'
@@ -22,7 +20,8 @@ print(os.pathsep.join(str((Path(sys.argv[1]) / path).resolve())
                       for path in sys.argv[2].split(os.pathsep) if path))
 PY
 )"
-python3 checks/subset.py "$code"
+python3 checks/subset.py
+lean -j2 -DwarningAsError=true -o "$out/StrictIsing/Huang.olean" StrictIsing/Huang.lean
 lean -j2 -DwarningAsError=true "$out/Combined.lean" > "$out/replay.log" || {
   cat "$out/replay.log"
   exit 1

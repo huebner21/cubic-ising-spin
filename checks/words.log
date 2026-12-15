@@ -1,0 +1,19 @@
+masks=(15, 15, 15, 15), coloured edges=16
+n=0 words=1 repeated=0 empty=1
+n=1 words=16 repeated=0 empty=0
+n=2 words=256 repeated=16 empty=16
+n=3 words=4096 repeated=736 empty=0
+n=4 words=65536 repeated=21856 empty=832
+masks=(7, 11, 13, 14), coloured edges=12
+n=0 words=1 repeated=0 empty=1
+n=1 words=12 repeated=0 empty=0
+n=2 words=144 repeated=12 empty=12
+n=3 words=1728 repeated=408 empty=0
+n=4 words=20736 repeated=8856 empty=408
+masks=(0, 1, 5, 15), coloured edges=7
+n=0 words=1 repeated=0 empty=1
+n=1 words=7 repeated=0 empty=0
+n=2 words=49 repeated=7 empty=7
+n=3 words=343 repeated=133 empty=0
+n=4 words=2401 repeated=1561 empty=157
+PASS: 983040 coefficient comparisons

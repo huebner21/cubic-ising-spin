@@ -4,6 +4,19 @@ import StrictIsing
 #check StrictIsing.Cubic.power_from_inputs
 #check StrictIsing.Cubic.relative_from_estimates
 #check StrictIsing.Cubic.power_from_estimates
+#check StrictIsing.Cubic.finite_currents_free
+#check StrictIsing.Cubic.currents_free
+#check StrictIsing.Cubic.diagram_free
+#check StrictIsing.Cubic.one_bubble_free
+#check StrictIsing.Cubic.window_free
+#check StrictIsing.Cubic.gradient_free
+#check StrictIsing.Cubic.gradient_pointwise
+#check StrictIsing.Cubic.spatial_compact_free
+#check StrictIsing.Cubic.spatial_obstruction
+#check StrictIsing.Cubic.exclude_of_newton
+#check StrictIsing.Cubic.relative_from_analysis
+#check StrictIsing.Cubic.power_from_analysis
+#check StrictIsing.Cubic.power_from_spheres
 
 #print axioms StrictIsing.Cubic.one_bubble
 #print axioms StrictIsing.Cubic.deficit_upper
@@ -179,3 +192,161 @@ import StrictIsing
 #print axioms StrictIsing.Cubic.stationary_nonneg
 #print axioms StrictIsing.Cubic.relative_from_estimates
 #print axioms StrictIsing.Cubic.power_from_estimates
+#print axioms HigherVoa.Ising.sq_lineCount_le
+#print axioms HigherVoa.Ising.pairCount_mul_le
+#print axioms HigherVoa.Ising.meetCount_eq
+#print axioms HigherVoa.Ising.connCount_switch
+#print axioms HigherVoa.Ising.sum_one_colourings_root₀
+#print axioms HigherVoa.Ising.sum_one_colourings_root₁
+#print axioms HigherVoa.Ising.transport_fixed_total
+#print axioms StrictIsing.Cubic.MirrorOrder.le
+#print axioms StrictIsing.Cubic.reflected_order
+#print axioms StrictIsing.Cubic.Folding.two_steps
+#print axioms StrictIsing.Cubic.Folding.axial_order
+#print axioms StrictIsing.Cubic.Folding.diag_order
+#print axioms StrictIsing.Cubic.Folding.axis_step
+#print axioms StrictIsing.Cubic.Folding.diagonal_step
+#print axioms StrictIsing.Cubic.MirrorOrder.opposite
+#print axioms StrictIsing.Cubic.Folding.replace_coord
+#print axioms StrictIsing.Cubic.Folding.compare_abs
+#print axioms StrictIsing.Cubic.Folding.compare_one_norm
+#print axioms StrictIsing.Cubic.comparison_free
+#print axioms StrictIsing.Cubic.Gradient.secant
+#print axioms StrictIsing.Cubic.Gradient.longitudinal
+#print axioms StrictIsing.Cubic.Gradient.edge
+#print axioms StrictIsing.Cubic.gradient_of_orders
+#print axioms StrictIsing.Cubic.pair_zero_of_ne
+#print axioms StrictIsing.Cubic.summable_pair_zero
+#print axioms StrictIsing.Cubic.bubble_zero
+#print axioms StrictIsing.Cubic.relative_of_nonpos
+#print axioms StrictIsing.Cubic.strict_of_nonpos
+#print axioms StrictIsing.FourColour.code_sum
+#print axioms StrictIsing.FourColour.Data.natural
+#print axioms StrictIsing.Words.card_colour
+#print axioms StrictIsing.Words.admissible_iff
+#print axioms StrictIsing.Words.spin_translate
+#print axioms StrictIsing.Words.edge_translate
+#print axioms StrictIsing.Words.character_translate
+#print axioms StrictIsing.Words.orthogonality
+#print axioms StrictIsing.Words.sum_colours
+#print axioms StrictIsing.Words.power
+#print axioms StrictIsing.Words.coefficient
+#print axioms StrictIsing.Words.boltzmann_product
+#print axioms StrictIsing.Words.correlation_product
+#print axioms StrictIsing.Words.weight_nonneg
+#print axioms StrictIsing.Words.weight_pos
+#print axioms StrictIsing.Words.expansion
+#print axioms StrictIsing.Words.expansion_total
+#print axioms StrictIsing.Words.spin_symmDiff
+#print axioms StrictIsing.Words.spin_single_edge
+#print axioms StrictIsing.Words.spin_src
+#print axioms StrictIsing.Words.character_parity
+#print axioms StrictIsing.Words.sources_identically_one_iff
+#print axioms StrictIsing.Words.admissible_iff_colourings
+#print axioms StrictIsing.Words.count_eq
+#print axioms StrictIsing.Words.expansion_colourings
+#print axioms StrictIsing.Words.expansion_colourings_total
+#print axioms StrictIsing.Words.not_diag
+#print axioms StrictIsing.Words.mass_nonneg
+#print axioms StrictIsing.Words.image_lift
+#print axioms StrictIsing.Words.box_colourings
+#print axioms StrictIsing.Words.stage_lift
+#print axioms StrictIsing.Words.box_expansion
+#print axioms StrictIsing.Words.box_pair
+#print axioms StrictIsing.Words.box_line
+#print axioms StrictIsing.Words.box_visit
+#print axioms StrictIsing.Words.allocation_L
+#print axioms StrictIsing.Words.allocation_left
+#print axioms StrictIsing.Words.allocation_right
+#print axioms StrictIsing.Words.allocation_R₂
+#print axioms StrictIsing.Words.allocation_T
+#print axioms StrictIsing.Words.allocation_S
+#print axioms StrictIsing.Words.allocation_Q
+#print axioms StrictIsing.Words.strict_of_erase
+#print axioms StrictIsing.Words.subInverse_sum
+#print axioms StrictIsing.Words.sub_unique
+#print axioms StrictIsing.Words.atom_sum
+#print axioms StrictIsing.Words.below_eq
+#print axioms StrictIsing.Words.mean_below
+#print axioms StrictIsing.Words.mean_at
+#print axioms StrictIsing.Words.cumulative
+#print axioms StrictIsing.Words.contained
+#print axioms StrictIsing.Words.support_transfer
+#print axioms StrictIsing.Words.energyOn_pool
+#print axioms StrictIsing.Words.restricted_pool
+#print axioms StrictIsing.Words.restricted_by_length
+#print axioms StrictIsing.Words.restricted_sum
+#print axioms StrictIsing.Words.groups_mask
+#print axioms StrictIsing.Words.groups_sum
+#print axioms StrictIsing.Words.two_subset
+#print axioms StrictIsing.Words.double_zero_sum
+#print axioms StrictIsing.Words.double_one_sum
+#print axioms StrictIsing.Words.root_mem_cluster
+#print axioms StrictIsing.Words.inside_subset
+#print axioms StrictIsing.Words.outside_subset
+#print axioms StrictIsing.Words.inside_disjoint_outside
+#print axioms StrictIsing.Words.cluster_eq_union
+#print axioms StrictIsing.Words.cluster_inter_inside
+#print axioms StrictIsing.Words.cluster_union_outside
+#print axioms StrictIsing.Words.union_inter_inside
+#print axioms StrictIsing.Words.union_inter_outside
+#print axioms StrictIsing.Words.sum_by_cluster_inside
+#print axioms StrictIsing.Words.sum_by_cluster
+#print axioms StrictIsing.Words.Cut.sum_identity
+#print axioms StrictIsing.Words.restricted_pos
+#print axioms StrictIsing.Words.restricted_cut
+#print axioms StrictIsing.Words.restricted_outside
+#print axioms StrictIsing.Words.atom_cut
+#print axioms StrictIsing.Words.atom_variance
+#print axioms StrictIsing.Words.single_sum
+#print axioms StrictIsing.Words.atom_nonneg
+#print axioms StrictIsing.Words.atom_forced_left
+#print axioms StrictIsing.Words.atom_switch
+#print axioms StrictIsing.Words.box_meet
+#print axioms StrictIsing.Words.swap_atom
+#print axioms StrictIsing.Words.total_atom
+#print axioms StrictIsing.Words.connected_identity
+#print axioms StrictIsing.Words.visit_and_outside
+#print axioms StrictIsing.Words.atom_forced_right
+#print axioms StrictIsing.Words.erase_identity
+#print axioms StrictIsing.Words.visits_bound
+#print axioms StrictIsing.Words.box_current_data
+#print axioms StrictIsing.Words.finite_currents_of_visits
+#print axioms StrictIsing.Words.current_of_visits
+#print axioms StrictIsing.Cubic.Sampled.of_potentials
+#print axioms StrictIsing.Cubic.Sampled.of_net
+#print axioms StrictIsing.Cubic.Packet.push_sum
+#print axioms StrictIsing.Cubic.Packet.variation
+#print axioms StrictIsing.Cubic.Packet.rounded_potential
+#print axioms StrictIsing.Cubic.Packet.sampled
+#print axioms StrictIsing.Cubic.StoppedTree.log_final
+#print axioms StrictIsing.Cubic.StoppedTree.active_bound
+#print axioms StrictIsing.Cubic.StoppedTree.low_bound
+#print axioms StrictIsing.Cubic.StoppedTree.terminal_cost
+#print axioms StrictIsing.Cubic.StoppedTree.parameters
+#print axioms StrictIsing.Cubic.StoppedTree.far_min
+#print axioms StrictIsing.Cubic.StoppedTree.far_coord
+#print axioms StrictIsing.Cubic.StoppedTree.grid_cost
+#print axioms StrictIsing.Cubic.PatchPlane.plane
+#print axioms StrictIsing.Cubic.PatchPlane.geometry
+#print axioms StrictIsing.Cubic.PatchPlane.rounded_geometry
+#print axioms StrictIsing.Cubic.PatchPlane.reflected_band
+#print axioms StrictIsing.Cubic.PatchPlane.sampled_of_net
+#print axioms StrictIsing.Cubic.SphereData.grid_mem
+#print axioms StrictIsing.Cubic.SphereData.signs
+#print axioms StrictIsing.Cubic.SphereData.identity
+#print axioms StrictIsing.Cubic.SphereData.support
+#print axioms StrictIsing.Cubic.newton_of_spheres
+#print axioms StrictIsing.Cubic.finite_currents_free
+#print axioms StrictIsing.Cubic.currents_free
+#print axioms StrictIsing.Cubic.diagram_free
+#print axioms StrictIsing.Cubic.one_bubble_free
+#print axioms StrictIsing.Cubic.window_free
+#print axioms StrictIsing.Cubic.gradient_free
+#print axioms StrictIsing.Cubic.gradient_pointwise
+#print axioms StrictIsing.Cubic.spatial_compact_free
+#print axioms StrictIsing.Cubic.spatial_obstruction
+#print axioms StrictIsing.Cubic.exclude_of_newton
+#print axioms StrictIsing.Cubic.relative_from_analysis
+#print axioms StrictIsing.Cubic.power_from_analysis
+#print axioms StrictIsing.Cubic.power_from_spheres

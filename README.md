@@ -4,21 +4,23 @@
 
 Can the critical two-point function of the zero-field nearest-neighbour Ising ferromagnet on $\mathbb Z^3$ be bounded by $C(1+|x|)^{-1-\varepsilon}$ for some $\varepsilon>0$? The [manuscript](manuscript/Spin.md) proposes a proof via the stronger uniform relative bubble estimate. **An unconditional machine-checked proof is still open.** No new numerical value or arithmetic classification of $K_c$ follows.
 
+## Third verification package
+
+**Proved for the model in Lean.** The finite random-current construction, fixed-mark infinite-volume one-bubble inequality, spatial comparison, one-step gradient estimate and compactness of the spatial family are now theorems. They apply to the free state. See [the precise statements and proof guide](LATTICE.md).
+
+**Still conditional.** The [root module](StrictIsing.lean) gives `power_from_analysis` from two inputs. The [Fourier input](StrictIsing/Continuum.lean) requires shell estimates, transform tests and line representations. The [Newton input](StrictIsing/Newton.lean) requires signed grid tests. An alternative theorem `power_from_spheres` replaces that input with the existence of finite spherical quadratures with controlled geometry. The [construction on paper](SPHERES.md) and its [Lean reduction](StrictIsing/Spheres.lean) identify the remaining step. The proof does not identify the real susceptibility supremum with the physical critical coupling.
+
 ## Review in this order
 
-1. [Current proof status](FRONTIER.md) gives the six remaining inputs, the Gaussian normalization check and a paper construction of the geometric test.
-2. [The root Lean file](StrictIsing.lean) and [audit log](checks/axioms.log) give the precise statements of `StrictIsing.Cubic.relative_from_estimates` and `StrictIsing.Cubic.power_from_estimates`. Both are implications. The older five-input statements are retained.
-3. [Prior art](PRIOR_ART.md) identifies the dependence on Qiu and Huang, including Huang's earlier partial Lean formalisation. Priority is unconfirmed.
-4. [Initial validation](VALIDATION.md) records the first reduction, the two-frequency proof of spectral rigidity and the original direct test.
-5. [Original manuscript PDF](manuscript/Cubic_Ising_Spin_Decay.pdf), [spin proof](manuscript/Spin.md) and [current estimate](manuscript/Current.md) contain the paper argument. The manuscript directory preserves the earlier review package. See the current proof status above for Lean coverage. The energy and coupling applications have not been formalised here.
-
-### What changed in the second package
-
-The [free-state reflection inequality](StrictIsing/Reflect.lean) and [six-spin estimate](StrictIsing/Six.lean) are proved for the model. The last [signed-test construction](StrictIsing/Newton.lean) is reduced to geometry, given the current input. The [spatial family](StrictIsing/Spatial.lean) is constructed from the lattice under comparison and a local gradient hypothesis. The [spectral reduction](StrictIsing/Continuum.lean) now uses the cosine integrals of these same spatial limits. The gradient estimate, shell bound, Gaussian test limits, line representations and geometric construction all need further work, as do the earlier threshold, comparison and current inputs.
+1. [Current and gradient proofs](LATTICE.md) and [audit log](checks/axioms.log) give the main unconditional conclusions and remaining theorem parameters.
+2. [Finite spherical argument](SPHERES.md) gives the new geometric route. [The earlier analysis](FRONTIER.md) gives the precise Fourier and Gaussian obligations and the first geometric route.
+3. [Prior art](PRIOR_ART.md) and [attribution](third_party/Huang/README.md) document the use of Huang's fixed-total proof, related gradient estimates and the limitations of the novelty check.
+4. [Initial validation](VALIDATION.md) records the first reduction and the spectral rigidity argument.
+5. The preserved [manuscript PDF](manuscript/Cubic_Ising_Spin_Decay.pdf), [spin proof](manuscript/Spin.md) and [current estimate](manuscript/Current.md) contain the earlier paper argument. The energy and coupling applications have not been formalised here.
 
 ## Reproduce the checks
 
-Python 3 and its standard library suffice for the finite controls and the integrity check of the stored audit.
+Python 3.9 or later and its standard library suffice for the finite controls and the integrity check of the stored audit.
 
 ```sh
 python3 -B checks/verify.py
@@ -31,13 +33,13 @@ lake update
 lake exe cache get
 ```
 
-The targeted replay used for this audit is
+To replay the combined check, run
 
 ```sh
 bash checks/replay.sh .lake/packages/ising-model
 ```
 
-It builds the required finite-volume modules, then [selects upstream declarations](checks/subset.py) from the pinned sources, preserving their proof bodies. It assembles the selected upstream sources, local proofs and [audit](checks/Audit.lean) in `.lake/quick/Combined.lean`. Only module imports and scope boundaries are adjusted. No theorem is replaced by a hypothesis. The replay compares the resulting declaration types and axiom lists to [the recorded log](checks/axioms.log). A prebuilt dependency path may be supplied in `UPSTREAM_LEAN_PATH`. The local verification used this option.
+The script builds the upstream dependencies, compiles the port of Huang separately and [combines the other local proofs](checks/subset.py) in dependency order with the root module and [audit](checks/Audit.lean). It imports the original upstream modules and compares the resulting declaration types and axiom lists to [the recorded log](checks/axioms.log). A prebuilt dependency path may be supplied in `UPSTREAM_LEAN_PATH`.
 
 For the conventional full import graph the commands are
 
@@ -46,8 +48,8 @@ lake build StrictIsing
 lake env lean -DwarningAsError=true checks/Audit.lean
 ```
 
-The [build record](checks/original.log) covers both packages. The first package used three local checks. The first compiled modules against selected upstream declarations. The second combined the selected sources in a single process. Finally, Lake built the original upstream dependencies and Lean recompiled all model-dependent files and the root module against their original imports. The four Mathlib-only modules were reused in that run. Both theorem signatures and every axiom list matched byte for byte. The original-import run used the locally pinned checkout and direct Lean invocations. The second package compiled all added modules against their original imports and ran the combined proof again. Its four top-level types and 174 axiom lists agreed byte for byte. A fresh network installation was not tested.
+The [build record](checks/original.log) covers all three packages. Local verification used direct Lean invocations and the pinned prebuilt dependencies. Both the module build and the combined proof produced byte-identical logs for 17 signatures and 332 axiom lists. A fresh network installation was not tested.
 
-All 174 audited declarations reported only `propext`, `Classical.choice` and `Quot.sound`. An axiom audit describes proof dependencies. The assumptions of a conditional theorem remain visible in its type.
+Each audited declaration uses only `propext`, `Classical.choice` and `Quot.sound`. An axiom audit describes proof dependencies. The assumptions of a conditional theorem remain visible in its type.
 
 The manuscript and formalisation were developed with AI assistance. This package is intended for independent review.
