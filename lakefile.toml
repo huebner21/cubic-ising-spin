@@ -1,0 +1,14 @@
+name = "StrictIsing"
+version = "0.1.0"
+defaultTargets = ["StrictIsing"]
+
+[leanOptions]
+warningAsError = true
+
+[[require]]
+name = "ising-model"
+git = "https://github.com/phasetr/ising-model.git"
+rev = "bb1a2dd19c8b70f33201daf130729ddb4790b66f"
+
+[[lean_lib]]
+name = "StrictIsing"

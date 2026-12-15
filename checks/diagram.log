@@ -1,0 +1,11 @@
+Marks = vertices 0,1,2,3. Zero field. Each undirected edge counted once.
+n=6: exhaustive, tanh K_e = 1/3, all nonempty subsets of {4,5}.
+n=7..9: 500 masks per n, seed 491, tanh K_e = 1/k, k=2..13.
+For n=7..9 use all unmarked vertices and the even unmarked vertices.
+n=6: graphs=32768, cases=98304, positive star=83024
+n=7: graphs=500, cases=1000, positive star=922
+n=8: graphs=500, cases=1000, positive star=966
+n=9: graphs=500, cases=1000, positive star=978
+Graph data SHA-256 = 410182c9de0568c1d61c252ee6499d3b994c36c5d021b122cf09247dd1630692
+PASS: graphs=34268, cases=101304, positive star=85890
+Equation (3) checks=101304, two-pairing checks=303912

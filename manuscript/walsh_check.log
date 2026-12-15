@@ -1,0 +1,12 @@
+O orthogonal, all-equal coefficient -1/4, each split-pair coefficient +1/4
+Sign assignments 256 verified Walsh entries 4096
+Support size 4 signed parity sums and multiplicities [(0, 112), (16, 16)]
+Support size 16 signed parity sums and multiplicities [(0, 64512), (128, 1024)]
+Nonnegative support/parity sums 65664
+disjoint assignments 16 L 1 R [1, 0, 0] T 0 S_z [] Q [0, 0, 0] gap 0
+star assignments 256 L 1 R [1, 1, 1] T 1 S_z [1] Q [1, 1, 1] gap 2
+K4 assignments 4096 L 22 R [18, 18, 18] T 16 S_z [] Q [0, 0, 0] gap 488
+bridge assignments 4096 L 4 R [4, 2, 2] T 2 S_z [2, 2] Q [4, 8, 8] gap 8
+wheel assignments 65536 L 58 R [50, 42, 50] T 42 S_z [26] Q [26, 26, 26] gap 3400
+ladder assignments 1048576 L 172 R [148, 116, 140] T 116 S_z [52, 52] Q [176, 176, 168] gap 25376
+Cube J 7225/900601 finite inequality left/right 7707377605454828986349501281/8331624174731323203337556544965000
