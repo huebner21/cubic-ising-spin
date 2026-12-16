@@ -1,6 +1,12 @@
 # Priority review for the proposed relative bubble estimate
 
-**Search cut-off 15 December 2026.** This targeted literature comparison cannot certify priority. The final section compares the paper with Chang, Liu, Ma and Xu. The results used from recent preprints require independent scrutiny.
+**Updated 16 December 2026.** The initial search missed a closely related paper that appeared earlier on 15 December. We make no priority claim for the estimates.
+
+## Comparison with Wang
+
+[Guochen Wang, v1, Theorem A](https://hexagonmath.org/pdf/2612.02303v1#page=2) already states the relative bubble bound and the spin and truncated-susceptibility consequences, with the phase identification described in our paper. Hexagon lists that version before [our first version](https://hexagonmath.org/2612.02410v1) on 15 December. Wang's [second version](https://hexagonmath.org/2612.02303v2) also reports a separate Lean proof of Theorem A.
+
+Both proofs use reflection positivity and Huang's four-current method to exclude a Coulomb limit. Wang studies an averaged spectral derivative, identifies the limiting spectrum using axial and diagonal reflections, then uses a logarithmic cutoff with three spins fixed on a line and the fourth moving. Our argument starts from record scales of spatial bubble growth. It transfers Qiu's fixed-kernel result by Baire category and uses two parallel layers to reach the Coulomb profile. Four finite signed measures built by harmonic quadrature give the final contradiction. See [Section 1](manuscript/Strict-relative-bubble-growth.pdf#page=2) and the [formal scope](manuscript/Strict-relative-bubble-growth.pdf#page=13).
 
 ## Claim tested
 
@@ -26,9 +32,9 @@ The free-covariance obstruction also has a long history. The [massless Jost–Sc
 
 ## Search scope
 
-The proposed contribution is a strict, uniform two-radius estimate. Selection of record scales, rotational invariance for moving couplings, the radial argument and finite harmonic tests are combined in the [proof guide](PROOF.md).
+The question here is how to prove a strict, uniform two-radius estimate. Selection of record scales, rotational invariance for moving couplings, the radial argument and finite harmonic tests are combined in the [proof guide](PROOF.md).
 
-Searches covered arXiv, Hexagon, aiXiv, GitHub and general bibliographic results using combinations of three-dimensional Ising, positive or strictly positive anomalous dimension, strict spin decay, relative bubble diagram, non-Gaussian limit, one-bubble, reflection positivity, zero-mass fields and the names of the closest authors. The primary papers of Qiu and Huang were checked against locally available full-text copies. No earlier proof of the displayed uniform estimate was identified in the sources reviewed. Very recent papers may be absent from indexes. Unpublished work and equivalent formulations under different terminology remain possible. The result should be treated as a proposal for expert review.
+Searches covered arXiv, Hexagon, aiXiv, GitHub and general bibliographic results using combinations of three-dimensional Ising, positive or strictly positive anomalous dimension, strict spin decay, relative bubble diagram, non-Gaussian limit, one-bubble, reflection positivity, zero-mass fields and the names of the closest authors. The primary papers of Qiu and Huang were checked against locally available full-text copies. The subsequent Hexagon scan identified Wang's earlier statement and proof, discussed above. Very recent papers may be absent from indexes. Unpublished work and equivalent formulations under different terminology remain possible. The result should be treated as a proposal for expert review.
 
 ## Reflection and moment bounds
 

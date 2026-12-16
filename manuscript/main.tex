@@ -49,7 +49,7 @@
   \small \href{mailto:k.a.huebner@web.de}{k.a.huebner@web.de}
   \quad\textbar\quad
   \href{https://orcid.org/0009-0001-6425-9527}{ORCID 0009-0001-6425-9527}}
-\date{\small 15 December 2026}
+\date{\small 15 December 2026 \quad\textbar\quad Revised 16 December 2026}
 \begin{document}
 {\color{ink}\maketitle}
 \begin{abstract}
@@ -94,6 +94,11 @@ We use the usual critical coupling $\Kc$ defined by onset of positive plus-state
 The comparison and gradient arguments below are closely related to Aizenman and Duminil-Copin \cite[Section 5]{ADC}. We rely on Qiu's fixed-kernel rotation theorem \cite[Theorem B(ii)]{Qiu} and on Huang's four-colour method \cite{Huang,HuangLean}. The scales and couplings in our contradiction are selected by failure of \eqref{eq:main}. A fourth-cumulant bound confined to a separately selected subsequence of critical scales would not suffice. For a proposed extension of critical fourth-cumulant control to every sufficiently large radius, see also \cite{Narwhal}.
 
 Chang, Liu, Ma and Xu \cite[Theorems 2.11 and 2.12]{CLMX} state a uniform comparison $B_R\asymp X_R^2/R^3$ at criticality and a pointwise four-spin comparison at all configurations there. The first comparison, at the level of powers, permits $X_R\asymp R^2$ and $B_R\asymp R$. Theorem~\ref{th:main} excludes these powers and allows the coupling to vary below criticality. The second comparison would give a strong four-spin input at criticality. We derive the estimate needed for moving couplings in Section~\ref{sec:current}. Neither result of \cite{CLMX} is assumed. Section~\ref{sec:comparison} records one consequence of combining the two bubble bounds.
+
+\paragraph{Comparison with Wang.}
+Wang \cite[Theorem~A, (1.1)--(1.2)]{Wang} gives the same relative bubble estimate and the same bounds on the spin correlation and truncated susceptibility as Theorem~\ref{th:main} and Corollary~\ref{cor:spin}, with the endpoint identification above. Wang's first version already contained these estimates. It appeared on Hexagon on 15 December 2026, several hours before ours. We learned of that work after posting.
+
+Both arguments use reflection positivity and Huang's four-current method to rule out a Coulomb limit. They differ in how they reach and test that limit. Wang \cite[Sections~2--4]{Wang} studies the logarithmic derivative of an averaged spectral quantity. Reflections in axial and face-diagonal directions then identify the limiting spectrum. With three spins fixed on a line, Wang varies the fourth and uses a logarithmic cutoff around the line. Here we select record scales of spatial bubble growth, transfer Qiu's fixed-kernel rotation theorem to varying couplings by a Baire category argument, and use two parallel layers to obtain a Coulomb profile. Our final test uses four finite signed measures constructed by harmonic quadrature. Wang's second version also describes a separate Lean proof of Theorem~A. Section~\ref{sec:formal} gives the scope and sources of our formalization.
 
 \paragraph{Proof strategy.}
 We select a scale where a nearly linear bubble growth rate is maximal on a tail. This gives an upper bound at every fixed multiple of that scale. We pass to spatial profiles, obtain radiality by a category argument, and show that two signed transverse layers force a Coulomb profile after dilation. For the same realizing sequence, currents give a lower bound on a normalized fourth cumulant. Four signed measures then make this lower bound incompatible with site reflection positivity. All lattice observations are finite before the free-volume limit is taken in the current inequality.
@@ -660,7 +665,7 @@ The development includes adaptations of the fixed-total arguments in \cite{Huang
 The formal definition of $\Ks$ uses the real supremum, which in Lean takes the value zero for a set unbounded above. At a nonpositive endpoint the result follows from the independent state. Thus the absence of theorem parameters alone does not establish a nontrivial phase transition. The identification lemma in the file \lean{Bridge.lean} takes subcritical summability and a supercritical uniform positive lower bound as hypotheses. Their justification in Section~1, nontriviality of the transition, and the comparison in Section~\ref{sec:comparison} lie outside the formal claim.
 
 \paragraph{Availability.}
-The checks refer to the development \lean{cubic-ising-spin}, revision \lean{e148fee74e64}. Inquiries about the source or the verification logs may be sent to the contributor. The mathematical proof is given here in full, subject to the cited results.
+The public repository \href{https://github.com/huebner21/cubic-ising-spin/tree/726a512e713573693def6a1eb59f802d83d1b5fa}{\lean{huebner21/cubic-ising-spin}} contains the Lean sources and replay instructions at commit \lean{726a512e7135}. The Lean files are unchanged from the audited revision \lean{e148fee74e64}. The two \href{https://github.com/huebner21/cubic-ising-spin/blob/726a512e713573693def6a1eb59f802d83d1b5fa/StrictIsing.lean#L227-L232}{main declarations} are \lean{relative_free} and \lean{power_free}. The \href{https://github.com/huebner21/cubic-ising-spin/blob/726a512e713573693def6a1eb59f802d83d1b5fa/StrictIsing/Bridge.lean#L17-L20}{phase identification lemma} displays its hypotheses explicitly. The \href{https://github.com/huebner21/cubic-ising-spin/blob/726a512e713573693def6a1eb59f802d83d1b5fa/checks/axioms.log}{audit log} records the signatures and axiom dependencies.
 
 \paragraph{Provenance.}
 This work was developed with extensive use of OpenAI's Codex. The human contributor set the research direction and requested rigorous proofs, formalization, and checks of prior work. AI systems developed mathematical arguments, wrote and revised the manuscript and Lean code, and assisted with literature searches and internal checks. The Lean checks concern the stated formal propositions. They do not constitute an independent review of the manuscript.
@@ -738,5 +743,11 @@ Lean formalization of \cite{Qiu}, version 1.0.0 (2026).
 A. Raoufi.
 Translation-invariant Gibbs states of Ising model: general setting.
 \href{https://arxiv.org/abs/1710.07608}{arXiv:1710.07608} (2017).
+
+\bibitem{Wang}
+G. Wang.
+Strict infrared decay, non-Gaussianity and rotational invariance in the critical three-dimensional Ising model.
+\href{https://hexagonmath.org/2612.02303v1}{Hexagon 2612.02303v1} (15 December 2026),
+\href{https://hexagonmath.org/2612.02303v2}{v2} (16 December 2026).
 \end{thebibliography}
 \end{document}

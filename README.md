@@ -4,9 +4,9 @@
 
 [Read the paper (PDF)](manuscript/Strict-relative-bubble-growth.pdf) · [LaTeX source](manuscript/main.tex) · [Main Lean declarations](StrictIsing.lean#L227-L232) · [Prior work](PRIOR_ART.md)
 
-**15 December 2026 · Preprint for independent review**
+**16 December 2026 · Revised preprint submitted to [Hexagon 2612.02410](https://hexagonmath.org/2612.02410)**
 
-The paper and source in `manuscript/` correspond to the same submission. The Lean files match the checked revision `e148fee74e64` cited in Section 9. References to earlier working notes in Lean comments refer to that revision.
+Section 1 compares our argument with [Wang's Theorem A](https://hexagonmath.org/2612.02303v1), posted before our first version on 15 December. Section 9 links to the [pinned Lean source](https://github.com/huebner21/cubic-ising-spin/tree/726a512e713573693def6a1eb59f802d83d1b5fa). The paper and source in `manuscript/` correspond to this revision. The Lean files match the checked revision `e148fee74e64` cited in Section 9. References to earlier working notes in Lean comments refer to that revision.
 
 The [proof guide](PROOF.md) and [Lean proof](StrictIsing.lean) concern the free infinite-volume zero-field nearest-neighbour Ising ferromagnet on $\mathbb Z^3$. For $B_R(K)=\sum_{\|x\|_\infty\le R}G_K(x)^2$, the main estimate is
 $$
@@ -31,7 +31,7 @@ All five statements have no input hypotheses beyond the arguments and definition
 
 1. [Current proof and scope](PROOF.md), including the use of fixed-kernel rotational invariance for moving couplings.
 2. [Finite currents and lattice gradient](LATTICE.md), [finite spherical probes](SPHERES.md) and [root declarations](StrictIsing.lean).
-3. [Prior art](PRIOR_ART.md), including the 15 December comparison and the source credits for [Huang](third_party/Huang/README.md) and [Qiu](third_party/Qiu/README.md).
+3. [Prior art](PRIOR_ART.md), including the comparison with Wang, Chang, Liu, Ma and Xu and the source credits for [Huang](third_party/Huang/README.md) and [Qiu](third_party/Qiu/README.md).
 4. Section 8 of the [paper](manuscript/Strict-relative-bubble-growth.pdf) combines the main estimate with Theorem 2.11 of [Chang, Liu, Ma and Xu](https://hexagonmath.org/2612.02172v1). This conditional deduction lies outside the Lean verification. The main estimate is independent of that preprint.
 
 ## Reproduce the checks
